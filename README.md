@@ -23,10 +23,10 @@ A sleek, gamified web dashboard and productivity suite built to help you plan, f
 
 ---
 
-## 🌐 Live Links
+### 🌐 Live Links
 
-- Live Web App: [View Live Site](https://your-netlify-app.netlify.app)[span_0](start_span)[span_0](end_span)
-- GitHub Repository: [View Source Code](https://github.com/nurudeenaishola-spec/Productivity-Dashboard)[span_1](start_span)[span_1](end_span)
+- Live Web App: (https://my-productivity-hub-2026.netlify.app/)
+- GitHub Repository: (https://github.com/nurudeenaishola-spec/Productivity-Dashboard)
 
 ---
 
