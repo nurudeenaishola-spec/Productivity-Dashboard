@@ -1,23 +1,13 @@
-/* GLOBAL BEAUTIFUL BACKGROUND IMAGE */
-body {
-  background-image: 
-    linear-gradient(to bottom, rgba(13, 11, 26, 0.75), rgba(13, 11, 26, 0.85)),
-    url('https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1920&auto=format&fit=crop');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  min-height: 100vh;
-}
+/* Apex Space Theme Variables & Glassmorphism Styles */
 :root {
-  --bg-gradient: radial-gradient(circle at 20% 20%, #0f172a 0%, #090d16 100%);
+  --bg-gradient: radial-gradient(circle at 20% 20%, #0f172a 0%, #050714 100%);
   --accent-color: #a855f7;
   --accent-hover: #9333ea;
   --accent-glow: rgba(168, 85, 247, 0.4);
 }
 
 body.theme-cyber-purple {
-  --bg-gradient: radial-gradient(circle at 20% 20%, #0f172a 0%, #090d16 100%);
+  --bg-gradient: radial-gradient(circle at 20% 20%, #0f172a 0%, #050714 100%);
   --accent-color: #a855f7;
   --accent-hover: #9333ea;
   --accent-glow: rgba(168, 85, 247, 0.4);
@@ -45,8 +35,27 @@ body.theme-midnight-blue {
 }
 
 body {
-  background: var(--bg-gradient) !important;
+  background: var(--bg-gradient);
+  min-height: 100vh;
   transition: background 0.5s ease-in-out;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-18px); }
+}
+
+@keyframes pulseSlow {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.45; }
+}
+
+.animate-float {
+  animation: floatSlow 8s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulseSlow 6s ease-in-out infinite;
 }
 
 /* Dynamic Accent Classes */
@@ -59,13 +68,15 @@ body {
 }
 
 .glow-btn {
-  background-color: var(--accent-color) !important;
-  box-shadow: 0 0 15px var(--accent-glow) !important;
+  background-color: var(--accent-color);
+  box-shadow: 0 0 18px var(--accent-glow);
 }
 
 .glow-btn:hover {
-  background-color: var(--accent-hover) !important;
+  background-color: var(--accent-hover);
+  box-shadow: 0 0 28px var(--accent-glow);
 }
+
 /* Glassmorphism Card Styles */
 .glass-card {
   background: rgba(15, 23, 42, 0.55);
@@ -83,7 +94,6 @@ body {
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
 }
 
-/* Glass Inputs */
 .glass-input {
   background: rgba(255, 255, 255, 0.05) !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
@@ -95,207 +105,37 @@ body {
   box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
 }
 
-/* Glowing Accent Button */
-.glow-btn {
-  box-shadow: 0 0 20px rgba(147, 51, 234, 0.4);
-}
-
-.glow-btn:hover {
-  box-shadow: 0 0 28px rgba(147, 51, 234, 0.6);
-}
-/* Theme presets */
-body.theme-cyber-purple {
-  background: radial-gradient(circle at 20% 20%, #0f172a 0%, #090d16 100%);
-}
-
-body.theme-sunset-coral {
-  background: radial-gradient(circle at 20% 20%, #2a0f1d 0%, #12070e 100%);
-}
-
-body.theme-emerald-aurora {
-  background: radial-gradient(circle at 20% 20%, #062419 0%, #03120c 100%);
-}
-
-body.theme-midnight-blue {
-  background: radial-gradient(circle at 20% 20%, #0b1d3a 0%, #040d1a 100%);
-}
-/* Base Navigation Item Styling */
-.nav-item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem 1rem;
-  border-radius: 0.75rem;
-  color: #94a3b8;
-  transition: all 0.2s ease-in-out;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.nav-item:hover, .nav-item.active {
-  color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.08);
-}
-
-.sidebar-icon {
-  width: 1.25rem;
-  height: 1.25rem;
-  flex-shrink: 0;
-}
-
-.sidebar-text {
-  font-size: 0.875rem;
-  font-weight: 500;
-  transition: opacity 0.2s ease;
-}
-
-/* Collapsed Sidebar Rules (When screen shrinks or collapsed class is active) */
-@media (max-width: 1024px) {
-  .sidebar {
-    width: 4.5rem !important;
-    padding-left: 0.75rem !important;
-    padding-right: 0.75rem !important;
-  }
-
-  .sidebar-text {
-    display: none !important;
-  }
-
-  .nav-item {
-    justify-content: center;
-    padding: 0.75rem;
-  }
-}
-
-/* If using a collapsed class via JS on desktop */
-.sidebar.collapsed {
-  width: 4.5rem !important;
-}
-
-.sidebar.collapsed .sidebar-text {
-  display: none !important;
-}
-
-.sidebar.collapsed .nav-item {
-  justify-content: center;
-  padding: 0.75rem;
-}
-/* ==========================================================================
-   MOBILE & APK RESPONSIVE ENGINE (Screen width ≤ 768px)
-   ========================================================================== */
-
+/* Mobile & Safe-Area Support */
 @media (max-width: 768px) {
-  /* Prevent horizontal scrolling and layout breaking */
   html, body {
-    max-width: 100vw !important;
-    overflow-x: hidden !important;
+    max-width: 100vw;
+    overflow-x: hidden;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Dashboard container stacking on mobile */
   #dashboard-screen {
-    flex-direction: column !important;
-    padding: 0.5rem !important;
-    gap: 0.5rem !important;
-    height: 100vh !important;
+    flex-direction: column;
+    padding: 0.5rem;
+    gap: 0.5rem;
+    min-height: 100vh;
   }
 
-  /* Convert Sidebar into a slide-over mobile drawer */
-  #app-sidebar {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    bottom: 0 !important;
-    z-index: 9999 !important;
-    width: 260px !important;
-    height: 100% !important;
-    border-radius: 0 1.5rem 1.5rem 0 !important;
-    transform: translateX(-100%);
-    transition: transform 0.3s ease-in-out !important;
-    background: rgba(15, 23, 42, 0.98) !important;
-    backdrop-filter: blur(16px) !important;
-    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5) !important;
-  }
-
-  /* Class to show sidebar on mobile (toggle via JS if needed) */
-  #app-sidebar.open {
-    transform: translateX(0) !important;
-  }
-
-  /* Ensure all text labels inside sidebar stay visible on mobile */
-  #app-sidebar .sidebar-text,
-  #app-sidebar span,
-  #app-sidebar p {
-    opacity: 1 !important;
-    display: block !important;
-  }
-
-  #app-sidebar #download-app-card span,
-  #app-sidebar #download-app-card p {
-    display: block !important;
-  }
-
-  /* Clean touch sizes for buttons (minimum 44px height) */
-  #app-sidebar button,
-  #download-app-btn,
-  .nav-btn {
-    min-height: 44px !important;
-    touch-action: manipulation;
-  }
-
-  /* Mobile overlay content box */
   main {
-    width: 100% !important;
-    flex: 1 !important;
-    border-radius: 1rem !important;
-    padding: 1rem !important;
-    overflow-y: auto !important;
+    width: 100%;
+    flex: 1;
+    border-radius: 1rem;
+    padding: 1rem;
   }
 
-  /* Remove default mobile scrollbars for native app appearance */
-  main, aside {
-    scrollbar-width: none !important;
-    -ms-overflow-style: none !important;
-  }
-  
-  main::-webkit-scrollbar,
-  aside::-webkit-scrollbar {
-    display: none !important;
+  main::-webkit-scrollbar {
+    display: none;
   }
 }
 
-/* Device notch safe areas for mobile browsers and APK builds */
 @supports (padding: env(safe-area-inset-top)) {
   #dashboard-screen {
-    padding-top: max(0.5rem, env(safe-area-inset-top)) !important;
-    padding-bottom: max(0.5rem, env(safe-area-inset-bottom)) !important;
-  }
-}
-
-@media (max-width: 768px) {
-  /* Prevent horizontal layout spilling */
-  #dashboard-screen {
-    flex-direction: column !important;
-  }
-
-  /* Slide-over Drawer setup */
-  #app-sidebar {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    bottom: 0 !important;
-    width: 260px !important;
-    height: 100vh !important;
-    z-index: 9999 !important;
-    transform: translateX(-100%);
-    transition: transform 0.3s ease-in-out !important;
-    background: rgba(15, 23, 42, 0.98) !important;
-    backdrop-filter: blur(16px) !important;
-  }
-
-  /* Active Drawer Class */
-  #app-sidebar.active {
-    transform: translateX(0) !important;
+    padding-top: max(0.5rem, env(safe-area-inset-top));
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
   }
 }

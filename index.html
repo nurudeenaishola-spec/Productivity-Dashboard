@@ -3,207 +3,211 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050714">
+  <meta name="description" content="Apex Space — A gamified web productivity suite featuring tasks, habit tracking, daily schedules, focus timer, weather, wellness tracking, and a 5.0 CGPA calculator.">
   <title>Apex Space | Work Productivity Dashboard</title>
-  
-  <!-- Tailwind CSS CDN -->
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+
+  <!-- Tailwind CSS v3 CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
+
   <!-- Lucide Icons Library -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  
-  <!-- Custom Glassmorphism Styles -->
+
+  <!-- Custom Glassmorphism & Theme Styles -->
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-[#050714] text-slate-100 min-h-screen overflow-x-hidden font-sans antialiased selection:bg-purple-500 selection:text-white"
-<!-- LIVE MOVING VIDEO BACKGROUND -->
-<div class="fixed inset-0 -z-50 pointer-events-none overflow-hidden">
-  <video 
-    autoplay 
-    loop 
-    muted 
-    playsinline 
-    class="w-full h-full object-cover opacity-60 filter brightness-90 contrast-110"
-  >
-    <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-fast-flow-of-digital-lights-31868-large.mp4" type="video/mp4" />
-  </video>
-  <!-- Dark glass overlay -->
-  <div class="absolute inset-0 bg-linear-to-br from-slate-950/80 via-purple-950/40 to-slate-950/80"></div>
-</div>
-<!-- DYNAMIC BACKGROUND ORBS -->
-<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-  <div class="absolute -top-40 -left-40 w-96 h-96 bg-purple-600/30 rounded-full blur-[120px] animate-pulse-slow"></div>
-  <div class="absolute top-1/2 -right-40 w-96 h-96 bg-cyan-500/20 rounded-full blur-[140px] animate-float"></div>
-  <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-indigo-600/25 rounded-full blur-[130px] animate-pulse-slow"></div>
-</div>>
+<body class="bg-[#050714] text-slate-100 min-h-screen overflow-x-hidden font-sans antialiased selection:bg-purple-500 selection:text-white">
 
-  <!-- Background Animated Glowing Blobs -->
+  <!-- DYNAMIC BACKGROUND ORBS -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-    <div class="absolute -top-40 -left-40 w-125 h-125 bg-purple-600/25 rounded-full blur-[140px]"></div>
-    <div class="absolute top-1/2 -right-40 w-125 h-125 bg-cyan-500/20 rounded-full blur-[140px]"></div>
-    <div class="absolute -bottom-40 left-1/3 w-125 h-125 bg-indigo-600/20 rounded-full blur-[140px]"></div>
+    <div class="absolute -top-40 -left-40 w-[500px] h-[500px] bg-purple-600/25 rounded-full blur-[130px] animate-pulse-slow"></div>
+    <div class="absolute top-1/2 -right-40 w-[500px] h-[500px] bg-cyan-500/20 rounded-full blur-[140px] animate-float"></div>
+    <div class="absolute -bottom-40 left-1/3 w-[500px] h-[500px] bg-indigo-600/20 rounded-full blur-[130px] animate-pulse-slow"></div>
   </div>
 
   <!-- STATE A: AUTHENTICATION SCREEN -->
   <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 relative z-10">
     <div class="glass-panel w-full max-w-sm p-8 rounded-3xl flex flex-col gap-5 text-center">
-      
+
       <!-- LOGO / BRANDING -->
-      <div class="flex justify-center mb-1">
+      <div class="flex flex-col items-center gap-2 mb-1">
         <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-purple-500/30">
           <i data-lucide="layout-grid" class="w-6 h-6 text-white"></i>
         </div>
+        <h1 class="text-lg font-extrabold tracking-tight text-white">Apex Space</h1>
       </div>
 
       <!-- SIGN IN / SIGN UP TABS -->
       <div class="flex border-b border-slate-700/60 pb-1 text-sm font-medium">
-        <button id="tab-signin" class="flex-1 py-2 text-white border-b-2 border-purple-400 transition-all">Sign In</button>
-        <button id="tab-signup" class="flex-1 py-2 text-slate-400 hover:text-slate-200 transition-all">Sign Up</button>
+        <button id="tab-signin" type="button" class="flex-1 py-2 text-white border-b-2 border-purple-400 transition-all cursor-pointer">Sign In</button>
+        <button id="tab-signup" type="button" class="flex-1 py-2 text-slate-400 hover:text-slate-200 transition-all cursor-pointer">Sign Up</button>
       </div>
+
+      <!-- INLINE FEEDBACK -->
+      <p id="auth-feedback" class="hidden text-xs px-3 py-2 rounded-xl border text-left"></p>
 
       <!-- AUTH FORM -->
       <form id="login-form" class="flex flex-col gap-3 text-left" onsubmit="return false;">
-        <!-- EMAIL INPUT -->
         <div>
-          <label class="text-xs text-slate-300 font-medium mb-1 block">Email</label>
+          <label for="email-input" class="text-xs text-slate-300 font-medium mb-1 block">Email</label>
           <div class="relative">
             <i data-lucide="mail" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-            <input 
-              type="email" 
-              id="email-input" 
-              placeholder="you@example.com" 
+            <input
+              type="email"
+              id="email-input"
+              placeholder="you@example.com"
               class="glass-input w-full pl-10 pr-4 py-2.5 rounded-xl focus:outline-none text-sm text-white placeholder-slate-500"
             >
           </div>
         </div>
 
-        <!-- PASSWORD INPUT -->
         <div>
-          <label class="text-xs text-slate-300 font-medium mb-1 block">Password</label>
+          <label for="password-input" class="text-xs text-slate-300 font-medium mb-1 block">Password</label>
           <div class="relative">
             <i data-lucide="lock" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-            <input 
-              type="password" 
-              id="password-input" 
-              placeholder="••••••••" 
+            <input
+              type="password"
+              id="password-input"
+              placeholder="••••••••"
               class="glass-input w-full pl-10 pr-10 py-2.5 rounded-xl focus:outline-none text-sm text-white placeholder-slate-500"
             >
-            <button 
-              type="button" 
-              id="toggle-password-btn" 
-              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition-colors p-1"
+            <button
+              type="button"
+              id="toggle-password-btn"
+              aria-label="Toggle password visibility"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition-colors p-1 cursor-pointer"
             >
               <i data-lucide="eye" id="eye-icon" class="w-4 h-4"></i>
             </button>
           </div>
         </div>
 
-        <!-- FORGOT PASSWORD LINK -->
         <div id="forgot-container" class="text-right">
           <a href="#" id="forgot-password-btn" class="text-xs text-slate-300 hover:text-white underline-offset-2 hover:underline transition-all">
             Forgot password?
           </a>
         </div>
 
-        <!-- SUBMIT BUTTON -->
-        <button 
-          id="sign-in-btn" 
-          type="button" 
-          class="glow-btn mt-1 w-full py-2.5 rounded-xl font-semibold text-slate-900 bg-amber-50 hover:bg-white transition-all text-sm shadow-md"
+        <button
+          id="sign-in-btn"
+          type="button"
+          class="glow-btn mt-1 w-full py-2.5 rounded-xl font-semibold text-white transition-all text-sm shadow-md cursor-pointer"
         >
           Sign In
+        </button>
+
+        <button
+          id="guest-demo-btn"
+          type="button"
+          class="w-full py-2.5 rounded-xl font-semibold text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 transition-all text-xs flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>Continue as Guest / Demo</span>
         </button>
       </form>
 
       <!-- DIVIDER -->
       <div class="flex items-center gap-3 my-1">
-        <div class="h-1px bg-slate-700/60 flex-1"></div>
+        <div class="h-px bg-slate-700/60 flex-1"></div>
         <span class="text-xs text-slate-400">or continue with</span>
-        <div class="h-1px bg-slate-700/60 flex-1"></div>
+        <div class="h-px bg-slate-700/60 flex-1"></div>
       </div>
 
       <!-- OAUTH BUTTONS -->
       <div class="flex flex-col gap-2.5">
-        <button 
-          id="google-btn" 
-          type="button" 
-          class="glass-input w-full py-2.5 rounded-xl flex items-center justify-center gap-3 hover:bg-white/10 transition-all text-xs font-medium text-slate-200"
+        <button
+          id="google-btn"
+          type="button"
+          class="glass-input w-full py-2.5 rounded-xl flex items-center justify-center gap-3 hover:bg-white/10 transition-all text-xs font-medium text-slate-200 cursor-pointer"
         >
           <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-4 h-4" alt="Google">
           <span>Continue with Google</span>
         </button>
-        <button id="apple-btn" type="button" class="glass-input w-full py-2.5 rounded-xl flex items-center justify-center gap-3 hover:bg-white/10 transition-all text-xs font-medium text-slate-200">
-  <img src="https://www.svgrepo.com/show/303110/apple-black-logo.svg" class="w-4 h-4 invert" alt="Apple">
-  <span>Continue with Apple</span>
-</button>
+        <button
+          id="apple-btn"
+          type="button"
+          class="glass-input w-full py-2.5 rounded-xl flex items-center justify-center gap-3 hover:bg-white/10 transition-all text-xs font-medium text-slate-200 cursor-pointer"
+        >
+          <img src="https://www.svgrepo.com/show/303110/apple-black-logo.svg" class="w-4 h-4 invert" alt="Apple">
+          <span>Continue with Apple</span>
+        </button>
       </div>
 
       <!-- BOTTOM TOGGLE TEXT -->
-      <p id="bottom-toggle-text" class="text-xs text-slate-400 mt-2">
-        Don't have an account? 
-        <button id="switch-to-signup" class="text-white font-semibold hover:underline cursor-pointer">Sign up</button>
+      <p id="bottom-toggle-text" class="text-xs text-slate-400 mt-1">
+        Don't have an account?
+        <button id="switch-to-signup" type="button" class="text-white font-semibold hover:underline cursor-pointer">Sign up</button>
       </p>
-
     </div>
   </div>
-  
 
-  <!-- STATE B: MAIN DASHBOARD WORKSPACE (HIDDEN BY DEFAULT) -->
-  <div id="dashboard-screen" class="relative z-10 hidden h-screen p-4 gap-4">
-    
-    
-    
+  <!-- STATE B: MAIN DASHBOARD WORKSPACE -->
+  <div id="dashboard-screen" class="relative z-10 hidden min-h-screen p-3 sm:p-5 gap-4">
+    <main class="flex-1 overflow-y-auto rounded-3xl p-4 sm:p-6 glass-panel flex flex-col gap-6 max-w-7xl mx-auto w-full">
 
-    <!-- MAIN DASHBOARD CONTENT AREA -->
-    <main class="flex-1 overflow-y-auto rounded-3xl p-6 glass-panel flex flex-col gap-6">
-      <!-- MAIN CONTENT AREA -->
-<main class="flex-1 overflow-y-auto p-6">
+      <!-- HEADER TOP BAR -->
+      <header class="flex flex-col gap-5">
+        <div class="flex items-center justify-between w-full">
+          <!-- LOGO -->
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-500 to-cyan-400 flex items-center justify-center shrink-0 shadow-lg shadow-purple-500/30">
+              <i data-lucide="layout-grid" class="w-4 h-4 text-white"></i>
+            </div>
+            <span class="font-extrabold text-slate-100 text-xl tracking-tight">Apex Space</span>
+          </div>
 
-  <!-- VIEW 1: DASHBOARD (Default) -->
-  <div id="view-dashboard" class="space-y-6">
-    <!-- Your existing Dashboard Grid Layout goes here -->
-  </div>
-  <!-- HEADER TOP BAR: LOGO + HAMBURGER BUTTON -->
-<div class="flex items-center justify-between w-full">
-  
-  <!-- LOGO -->
-  <div class="flex items-center gap-2.5">
-    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-500 to-cyan-400 flex items-center justify-center shrink-0 shadow-lg shadow-purple-500/30">
-      <i data-lucide="layout-grid" class="w-4 h-4 text-white"></i>
-    </div>
-    <span class="font-extrabold text-slate-100 text-xl">Apex Space</span>
-  </div>
+          <!-- QUICK ACTIONS + MENU -->
+          <div class="flex items-center gap-2.5">
+            <button
+              type="button"
+              onclick="toggleAccountPanel()"
+              class="p-2.5 rounded-2xl bg-slate-900/80 hover:bg-slate-800 border border-white/15 text-slate-200 flex items-center justify-center transition-all cursor-pointer"
+              aria-label="Open Account Panel"
+              title="Account & XP"
+            >
+              <i data-lucide="user" class="w-4 h-4"></i>
+            </button>
 
-  <!-- HAMBURGER BUTTON -->
-  <button 
-    id="mobile-menu-trigger" 
-    type="button" 
-    onclick="toggleMobileMenu()"
-    class="p-3 rounded-2xl bg-slate-900/80 hover:bg-slate-800 border border-white/15 text-slate-100 text-xl flex items-center justify-center shadow-lg shadow-purple-500/10 backdrop-blur-md active:scale-95 transition-all cursor-pointer"
-    aria-label="Open Navigation Menu"
-  >
-    ☰
-  </button>
+            <button
+              type="button"
+              onclick="toggleNotificationCenter()"
+              class="relative p-2.5 rounded-2xl bg-slate-900/80 hover:bg-slate-800 border border-white/15 text-slate-200 flex items-center justify-center transition-all cursor-pointer"
+              aria-label="Open Notifications"
+              title="Notifications"
+            >
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span id="notification-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-purple-600 text-[10px] font-bold text-white flex items-center justify-center">0</span>
+            </button>
 
-</div>
-      <!-- DYNAMIC GREETING HEADER -->
-<div class="mb-6 flex items-center justify-between">
-  <div>
-    <h1 class="text-3xl font-bold text-white flex items-center gap-2">
-      <span id="greeting-text">Good Day,</span>
-    </h1>
-    <h2 class="text-3xl font-bold text-white flex items-center gap-2">
-      <span id="user-name-display" class="text-accent cursor-pointer hover:underline" onclick="openNameModal()" title="Click to edit name">User</span>
-      <span>👋</span>
-    </h2>
-    <p class="text-xs text-slate-400 mt-1">Focus • Plan • Execute • Succeed</p>
-  </div>
-   
-</div>
+            <button
+              id="mobile-menu-trigger"
+              type="button"
+              onclick="toggleMobileMenu()"
+              class="px-3.5 py-2.5 rounded-2xl bg-slate-900/80 hover:bg-slate-800 border border-white/15 text-slate-100 text-base flex items-center justify-center shadow-lg shadow-purple-500/10 backdrop-blur-md active:scale-95 transition-all cursor-pointer"
+              aria-label="Open Navigation Menu"
+            >
+              ☰
+            </button>
+          </div>
+        </div>
 
-        
-        <div class="flex items-center gap-6">
-          <div class="text-right">
-            
+        <!-- GREETING & LIVE CLOCK -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-2">
+              <span id="greeting-text">Good Day,</span>
+            </h1>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-2">
+              <span id="user-name-display" class="text-accent cursor-pointer hover:underline" onclick="openNameModal()" title="Click to edit name">Scholar</span>
+              <span>👋</span>
+            </h2>
+            <p class="text-xs text-slate-400 mt-1">Focus • Plan • Execute • Succeed</p>
+          </div>
+
+          <div class="sm:text-right">
             <div id="live-clock" class="text-xl font-mono font-bold tracking-wider">00:00:00 AM</div>
             <div id="live-date" class="text-xs text-slate-400">Loading date...</div>
           </div>
@@ -212,470 +216,355 @@
 
       <!-- MAIN WIDGETS GRID -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <!-- CALENDAR CARD -->
-<div class="glass-panel p-5 rounded-2xl flex flex-col justify-between">
-  <!-- Card Header with Icon -->
-  <div class="flex items-center gap-2 mb-3">
-    <i data-lucide="calendar" class="w-4 h-4 text-purple-400"></i>
-    <h2 class="text-sm font-semibold text-slate-200">Calendar</h2>
-  </div>
 
-  <!-- Month & Year Navigation Row -->
-  <div class="flex items-center justify-between mb-3">
-    <button onclick="prevMonth()" class="p-1 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition-all cursor-pointer">
-      <i data-lucide="chevron-left" class="w-4 h-4"></i>
-    </button>
-    
-    <span id="calendar-month-year" class="text-xs font-medium text-slate-300">Month Year</span>
+        <!-- 1. CALENDAR CARD -->
+        <div class="glass-panel p-5 rounded-2xl flex flex-col justify-between">
+          <div class="flex items-center gap-2 mb-3">
+            <i data-lucide="calendar" class="w-4 h-4 text-purple-400"></i>
+            <h2 class="text-sm font-semibold text-slate-200">Calendar</h2>
+          </div>
 
-    <button onclick="nextMonth()" class="p-1 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition-all cursor-pointer">
-      <i data-lucide="chevron-right" class="w-4 h-4"></i>
-    </button>
-  </div>
+          <div class="flex items-center justify-between mb-3">
+            <button type="button" onclick="prevMonth()" class="p-1 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition-all cursor-pointer" aria-label="Previous Month">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <span id="calendar-month-year" class="text-xs font-medium text-slate-300">Month Year</span>
+            <button type="button" onclick="nextMonth()" class="p-1 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition-all cursor-pointer" aria-label="Next Month">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
 
-  <!-- Day Names Grid -->
-  <div class="grid grid-cols-7 text-center text-[11px] font-medium text-slate-400 mb-2">
-    <span>S</span>
-    <span>M</span>
-    <span>T</span>
-    <span>W</span>
-    <span>T</span>
-    <span>F</span>
-    <span>S</span>
-  </div>
-
-  <!-- Dynamic Days Grid -->
-  <div id="calendar-days" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
-</div>
-
-        <!-- TODAY'S SCHEDULE WIDGET -->
-<div class="glass-panel p-5 rounded-2xl flex flex-col justify-between gap-4">
-  <!-- Header with Title & Add Button -->
-  <div class="flex items-center justify-between">
-    <div class="flex items-center gap-2">
-      <i data-lucide="calendar" class="w-4 h-4 text-purple-400"></i>
-      <h3 class="text-sm font-semibold text-slate-100">Today's Schedule</h3>
-    </div>
-    <button onclick="openScheduleModal()" class="w-6 h-6 rounded-full bg-purple-600/20 hover:bg-purple-600 text-purple-300 hover:text-white flex items-center justify-center transition-all cursor-pointer" title="Add Event">
-      <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-    </button>
-  </div>
-
-  <!-- Schedule Items Container -->
-  <div id="schedule-list-container" class="space-y-2.5 overflow-y-auto max-h-[260px] pr-1">
-    <!-- Dynamic schedule items render here -->
-  </div>
-</div>
-
-<!-- ADD/EDIT SCHEDULE MODAL -->
-<div id="schedule-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
-  <div class="bg-slate-900 border border-white/10 rounded-2xl p-6 w-full max-w-md shadow-2xl relative">
-    
-    <!-- Modal Header -->
-    <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
-      <h3 id="schedule-modal-title" class="text-sm font-semibold text-slate-100">Add Schedule Event</h3>
-      <button onclick="closeScheduleModal()" class="text-slate-400 hover:text-white cursor-pointer">
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
-    </div>
-
-    <!-- Event Form -->
-    <form id="schedule-form" onsubmit="handleSaveSchedule(event)" class="space-y-4">
-      <input type="hidden" id="schedule-id-input">
-
-      <!-- Event Title -->
-      <div>
-        <label class="block text-xs font-medium text-slate-400 mb-1">Event Title</label>
-        <input type="text" id="schedule-title-input" required placeholder="e.g. Physics Lecture" 
-               class="w-full bg-slate-800/80 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-purple-500">
-      </div>
-
-      <!-- Event Subtitle / Description -->
-      <div>
-        <label class="block text-xs font-medium text-slate-400 mb-1">Subtitle / Note</label>
-        <input type="text" id="schedule-subtitle-input" placeholder="e.g. Quantum Mechanics" 
-               class="w-full bg-slate-800/80 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-purple-500">
-      </div>
-
-      <!-- Date Selection -->
-      <div>
-        <label class="block text-xs font-medium text-slate-400 mb-1">Date</label>
-        <input type="date" id="schedule-date-input" required 
-               class="w-full bg-slate-800/80 border border-white/10 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-purple-500 [color-scheme:dark]">
-      </div>
-
-      <!-- Time Interval Selection -->
-      <div class="grid grid-cols-2 gap-3">
-        <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">Start Time</label>
-          <input type="time" id="schedule-start-input" required 
-                 class="w-full bg-slate-800/80 border border-white/10 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-purple-500 [color-scheme:dark]">
+          <div class="grid grid-cols-7 text-center text-[11px] font-medium text-slate-400 mb-2">
+            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+          </div>
+          <div id="calendar-days" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
         </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">End Time</label>
-          <input type="time" id="schedule-end-input" required 
-                 class="w-full bg-slate-800/80 border border-white/10 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-purple-500 [color-scheme:dark]">
+
+        <!-- 2. TODAY'S SCHEDULE WIDGET -->
+        <div class="glass-panel p-5 rounded-2xl flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4 text-purple-400"></i>
+              <h3 class="text-sm font-semibold text-slate-100">Today's Schedule</h3>
+            </div>
+            <button type="button" onclick="openScheduleModal()" class="w-6 h-6 rounded-full bg-purple-600/20 hover:bg-purple-600 text-purple-300 hover:text-white flex items-center justify-center transition-all cursor-pointer" title="Add Event">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <div id="schedule-list-container" class="space-y-2.5 overflow-y-auto max-h-[260px] pr-1"></div>
         </div>
-      </div>
 
-      <!-- Accent Color Selection -->
-       <div>
-        <label class="block text-xs font-medium text-slate-400 mb-1.5">Accent Color</label>
-        <div class="flex gap-3">
-          <label class="cursor-pointer flex items-center gap-1.5 text-xs text-slate-300">
-            <input type="radio" name="schedule-color" value="border-purple-500" checked class="accent-purple-500"> Purple
-          </label>
-          <label class="cursor-pointer flex items-center gap-1.5 text-xs text-slate-300">
-            <input type="radio" name="schedule-color" value="border-blue-500" class="accent-blue-500"> Blue
-          </label>
-          <label class="cursor-pointer flex items-center gap-1.5 text-xs text-slate-300">
-            <input type="radio" name="schedule-color" value="border-amber-500" class="accent-amber-500"> Amber
-          </label>
-          <label class="cursor-pointer flex items-center gap-1.5 text-xs text-slate-300">
-            <input type="radio" name="schedule-color" value="border-emerald-500" class="accent-emerald-500"> Green
-          </label>
+        <!-- 3. LIVE WEATHER WIDGET -->
+        <div class="glass-panel p-5 rounded-2xl flex flex-col justify-between h-full min-h-[260px] relative overflow-hidden">
+          <div class="flex items-center gap-2 mb-3">
+            <i data-lucide="cloud-sun" class="w-4 h-4 text-purple-400"></i>
+            <h2 class="text-sm font-semibold text-slate-200">Weather</h2>
+          </div>
+
+          <div id="weather-loading" class="absolute inset-0 bg-slate-900/80 backdrop-blur-sm z-10 flex items-center justify-center">
+            <div class="flex items-center gap-2 text-xs text-purple-300">
+              <i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Fetching weather...
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center text-center mt-2">
+            <div id="weather-icon-container" class="mb-1 text-amber-400">
+              <i data-lucide="sun" class="w-12 h-12"></i>
+            </div>
+            <div class="flex items-start justify-center">
+              <span id="weather-temp" class="text-4xl font-extrabold text-slate-100 tracking-tight">--</span>
+              <span class="text-xl font-bold text-slate-100">°</span>
+            </div>
+            <p id="weather-condition" class="text-xs font-semibold text-slate-300 mt-0.5">Partly Cloudy</p>
+            <p class="text-[11px] text-slate-400 mt-1 flex items-center gap-2">
+              <span>↑ <span id="weather-high">--</span>°</span>
+              <span>↓ <span id="weather-low">--</span>°</span>
+            </p>
+          </div>
+
+          <div id="weather-forecast" class="grid grid-cols-3 gap-2 pt-3 border-t border-white/10 mt-3 text-center"></div>
         </div>
-      </div>
 
-      <!-- Actions -->
-      <div class="flex justify-end gap-2 pt-3 border-t border-white/10">
-        <button type="button" onclick="closeScheduleModal()" class="px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:bg-white/5 cursor-pointer">Cancel</button>
-        <button type="submit" class="px-4 py-2 rounded-xl text-xs font-medium text-white bg-purple-600 hover:bg-purple-500 transition-all shadow-lg shadow-purple-600/30 cursor-pointer">Save Event</button>
-      </div>
-    </form>
-
-  </div>
-</div>
-<!-- LIVE WEATHER WIDGET -->
-<div class="glass-panel p-5 rounded-2xl flex flex-col justify-between h-full min-h-[260px] relative overflow-hidden">
-  <!-- LIVE WEATHER WIDGET HEADING -->
-  <div class="flex items-center gap-2 mb-3">
-    <i data-lucide="cloud-sun" class="w-4 h-4 text-purple-400"></i>
-    <h2 class="text-sm font-semibold text-slate-200">Weather</h2>
-  </div>
-  <!-- Loading Overlay -->
-  <div id="weather-loading" class="absolute inset-0 bg-slate-900/80 backdrop-blur-sm z-10 flex items-center justify-center">
-    <div class="flex items-center gap-2 text-xs text-purple-300">
-      <i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Fetching weather...
-    </div>
-  </div>
-
-  <!-- Main Weather Body -->
-  <div class="flex flex-col items-center text-center mt-2">
-    <!-- Weather Icon / Graphic -->
-    <div id="weather-icon-container" class="mb-1 text-amber-400">
-      <i data-lucide="sun" class="w-12 h-12"></i>
-    </div>
-
-    <!-- Temperature -->
-    <div class="flex items-start justify-center">
-      <span id="weather-temp" class="text-4xl font-extrabold text-slate-100 tracking-tight">--</span>
-      <span class="text-xl font-bold text-slate-100">°</span>
-    </div>
-
-    <!-- Condition Label -->
-    <p id="weather-condition" class="text-xs font-semibold text-slate-300 mt-0.5">Partly Cloudy</p>
-
-    <!-- High / Low Range -->
-    <p class="text-[11px] text-slate-400 mt-1 flex items-center gap-2">
-      <span>↑ <span id="weather-high">--</span>°</span>
-      <span>↓ <span id="weather-low">--</span>°</span>
-    </p>
-  </div>
-
-  <!-- 3-Day Forecast Row -->
-  <div id="weather-forecast" class="grid grid-cols-3 gap-2 pt-3 border-t border-white/10 mt-3 text-center">
-    <!-- Dynamic forecast columns render here -->
-  </div>
-</div>
-
-        <!-- TASK MANAGER WIDGET -->
+        <!-- 4. TASK MANAGER WIDGET -->
         <div class="md:col-span-2 glass-card p-5 rounded-2xl flex flex-col gap-4">
           <div class="flex items-center justify-between">
             <h3 class="font-bold text-lg flex items-center gap-2">
-                <i data-lucide="check-square" class="w-5 h-5 text-purple-400"></i>
+              <i data-lucide="check-square" class="w-5 h-5 text-purple-400"></i>
               Task Manager
             </h3>
-            <button id="add-task-btn" class="text-xs px-3 py-1.5 rounded-lg bg-purple-600/30 hover:bg-purple-600/50 text-purple-300 transition-all">+ Add Task</button>
+            <button id="add-task-btn" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-purple-600/30 hover:bg-purple-600/50 text-purple-300 transition-all cursor-pointer">+ Add Task</button>
           </div>
-          <ul id="task-list" class="flex flex-col gap-2">
-            <li class="glass-input p-3 rounded-xl flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <input type="checkbox" class="w-4 h-4 rounded accent-purple-500">
-                <span class="text-sm">Finish Web Development Assignment</span>
-              </div>
-              <span class="text-xs px-2 py-0.5 rounded bg-red-500/20 text-red-300 font-semibold">High</span>
-            </li>
-          </ul>
+          <ul id="task-list" class="flex flex-col gap-2"></ul>
         </div>
-        <!-- TIMER / ALARM WIDGET -->
-<div class="glass-panel p-5 rounded-2xl flex flex-col justify-between h-full min-h-[260px] relative overflow-hidden">
-  
-  <!-- Header -->
-  <div class="flex items-center justify-between border-b border-white/10 pb-3">
-    <div class="flex items-center gap-2">
-      <i data-lucide="timer" class="w-4 h-4 text-purple-400"></i>
-      <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Focus Timer & Alarm</h3>
-    </div>
-    <span id="timer-status-badge" class="text-[10px] font-medium text-slate-400 bg-slate-800/60 px-2 py-0.5 rounded-md border border-white/5">
-      Ready
-    </span>
-  </div>
 
-  <!-- Countdown & Inputs View Wrapper -->
-  <div class="flex flex-col items-center justify-center my-auto py-2">
-    
-    <!-- Display Timer Mode -->
-    <div id="timer-display-container" class="text-center">
-      <span id="timer-display" class="text-4xl font-extrabold text-slate-100 tracking-wider font-mono">00:00:00</span>
-    </div>
+        <!-- 5. FOCUS TIMER & ALARM WIDGET -->
+        <div class="glass-panel p-5 rounded-2xl flex flex-col justify-between h-full min-h-[260px] relative overflow-hidden">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <div class="flex items-center gap-2">
+              <i data-lucide="timer" class="w-4 h-4 text-purple-400"></i>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Focus Timer &amp; Alarm</h3>
+            </div>
+            <span id="timer-status-badge" class="text-[10px] font-medium text-slate-400 bg-slate-800/60 px-2 py-0.5 rounded-md border border-white/5">Ready</span>
+          </div>
 
-    <!-- Time Input Form Mode -->
-    <div id="timer-input-container" class="grid grid-cols-3 gap-2 w-full max-w-[220px] mt-2">
-      <div class="flex flex-col items-center">
-        <label class="text-[10px] text-slate-400 mb-1">Hours</label>
-        <input type="number" id="timer-hours" min="0" max="23" value="0" class="w-full bg-slate-800/80 border border-white/10 rounded-lg py-1 px-2 text-center text-xs text-slate-100 font-bold focus:outline-none focus:border-purple-500">
+          <div class="flex flex-col items-center justify-center my-auto py-2">
+            <div id="timer-display-container" class="text-center">
+              <span id="timer-display" class="text-4xl font-extrabold text-slate-100 tracking-wider font-mono">00:00:00</span>
+            </div>
+
+            <div id="timer-input-container" class="grid grid-cols-3 gap-2 w-full max-w-[220px] mt-2">
+              <div class="flex flex-col items-center">
+                <label for="timer-hours" class="text-[10px] text-slate-400 mb-1">Hours</label>
+                <input type="number" id="timer-hours" min="0" max="23" value="0" class="w-full bg-slate-800/80 border border-white/10 rounded-lg py-1 px-2 text-center text-xs text-slate-100 font-bold focus:outline-none focus:border-purple-500">
+              </div>
+              <div class="flex flex-col items-center">
+                <label for="timer-mins" class="text-[10px] text-slate-400 mb-1">Mins</label>
+                <input type="number" id="timer-mins" min="0" max="59" value="25" class="w-full bg-slate-800/80 border border-white/10 rounded-lg py-1 px-2 text-center text-xs text-slate-100 font-bold focus:outline-none focus:border-purple-500">
+              </div>
+              <div class="flex flex-col items-center">
+                <label for="timer-secs" class="text-[10px] text-slate-400 mb-1">Secs</label>
+                <input type="number" id="timer-secs" min="0" max="59" value="0" class="w-full bg-slate-800/80 border border-white/10 rounded-lg py-1 px-2 text-center text-xs text-slate-100 font-bold focus:outline-none focus:border-purple-500">
+              </div>
+            </div>
+
+            <input type="text" id="timer-label" placeholder="Task Name (e.g. Study Physics)" class="w-full max-w-[220px] bg-slate-800/50 border border-white/10 rounded-lg py-1 px-2 text-center text-[11px] text-slate-300 mt-3 focus:outline-none focus:border-purple-500 placeholder:text-slate-500">
+          </div>
+
+          <div class="flex items-center justify-center gap-3 pt-3 border-t border-white/10">
+            <button id="btn-start-timer" type="button" onclick="startTimer()" class="flex-1 max-w-[100px] py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-lg shadow-purple-600/20">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i> Start
+            </button>
+            <button id="btn-pause-timer" type="button" onclick="pauseTimer()" class="hidden flex-1 max-w-[100px] py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold transition-all cursor-pointer items-center justify-center gap-1.5 shadow-lg shadow-amber-600/20">
+              <i data-lucide="pause" class="w-3.5 h-3.5"></i> Pause
+            </button>
+            <button type="button" onclick="resetTimer()" class="p-2 rounded-xl bg-slate-800/80 hover:bg-white/10 text-slate-400 hover:text-slate-200 transition-all cursor-pointer border border-white/5" title="Reset">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 6. WEEKLY HABIT TRACKER WIDGET -->
+        <div class="glass-panel p-5 rounded-2xl flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="flame" class="w-4 h-4 text-amber-400"></i>
+              <h3 class="text-sm font-semibold text-slate-100">Habit Tracker</h3>
+            </div>
+            <button type="button" onclick="openAddHabitModal()" class="w-6 h-6 rounded-full bg-white/10 hover:bg-purple-600 flex items-center justify-center text-slate-300 hover:text-white transition-all cursor-pointer" title="Add Habit">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-12 gap-1 text-[10px] text-slate-400 text-center font-medium">
+            <span class="col-span-5 text-left">Habit</span>
+            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+          </div>
+
+          <div id="habit-list" class="space-y-3"></div>
+        </div>
+
+        <!-- 7. QUICK NOTES WIDGET -->
+        <div class="glass-panel p-5 rounded-2xl flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="file-text" class="w-4 h-4 text-purple-400"></i>
+              <h3 class="text-sm font-semibold text-slate-100">Quick Notes</h3>
+            </div>
+            <button type="button" onclick="addQuickNote()" class="w-6 h-6 rounded-full bg-white/10 hover:bg-purple-600 flex items-center justify-center text-slate-300 hover:text-white transition-all cursor-pointer" title="Add Note">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <div id="note-input-container" class="hidden">
+            <div class="flex gap-2">
+              <input type="text" id="new-note-text" placeholder="Type a bullet note..." onkeydown="if(event.key === 'Enter') saveNewNote()" class="w-full bg-slate-800/80 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-purple-500">
+              <button type="button" onclick="saveNewNote()" class="px-3 py-1.5 bg-purple-600 rounded-xl text-xs font-medium text-white hover:bg-purple-500 cursor-pointer">Add</button>
+            </div>
+          </div>
+
+          <ul id="quick-notes-list" class="space-y-2 text-xs text-slate-300 min-h-[100px]"></ul>
+
+          <div class="pt-3 border-t border-white/5 text-center">
+            <p class="text-[11px] text-purple-300 font-medium">Keep going! You're doing great. 💜</p>
+          </div>
+        </div>
+
+        <!-- 8. HEALTH & WELLNESS WIDGET -->
+        <div class="glass-panel p-5 rounded-2xl flex flex-col justify-between gap-4 h-full">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                <i data-lucide="heart-pulse" class="w-4 h-4"></i>
+              </div>
+              <h3 class="text-xs font-semibold text-slate-200 tracking-wide">Health &amp; Wellness</h3>
+            </div>
+            <button type="button" onclick="resetHealthData()" class="text-[10px] text-slate-400 hover:text-slate-200 transition-colors cursor-pointer" title="Reset Daily Progress">Reset Daily</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-slate-900/40 p-3 rounded-xl border border-white/5 flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-medium text-slate-300 flex items-center gap-1.5">
+                  <i data-lucide="droplet" class="w-3.5 h-3.5 text-sky-400"></i> Hydration
+                </span>
+                <span id="water-count-text" class="text-[10px] text-slate-400">0/8 Cups</span>
+              </div>
+              <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden my-2">
+                <div id="water-bar" class="bg-sky-400 h-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <button type="button" onclick="addWater()" class="w-full py-1.5 bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/30 rounded-lg text-[11px] font-medium transition-all flex items-center justify-center gap-1 cursor-pointer">
+                <i data-lucide="plus" class="w-3 h-3"></i> +1 Cup
+              </button>
+            </div>
+
+            <div class="bg-slate-900/40 p-3 rounded-xl border border-white/5 flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-medium text-slate-300 flex items-center gap-1.5">
+                  <i data-lucide="footprints" class="w-3.5 h-3.5 text-emerald-400"></i> Movement
+                </span>
+                <span id="step-count-text" class="text-[10px] text-slate-400">0/6k Steps</span>
+              </div>
+              <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden my-2">
+                <div id="step-bar" class="bg-emerald-400 h-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <button type="button" onclick="addSteps(1000)" class="w-full py-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 rounded-lg text-[11px] font-medium transition-all flex items-center justify-center gap-1 cursor-pointer">
+                <i data-lucide="plus" class="w-3 h-3"></i> +1k Steps
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-slate-900/40 p-3 rounded-xl border border-white/5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </div>
+              <div class="flex flex-col">
+                <span class="text-xs font-medium text-slate-200">20-20-20 Vision</span>
+                <span id="eye-timer-display" class="text-[10px] text-slate-400">Next break in 20:00</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="toggleEyeTimer()" id="eye-timer-btn" class="px-2.5 py-1 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 rounded-lg text-[10px] font-semibold transition-all cursor-pointer">Start Timer</button>
+              <button type="button" onclick="checkPosture()" class="p-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-[10px] transition-all cursor-pointer" title="Posture Check">
+                <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-slate-900/40 p-3 rounded-xl border border-white/5 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-medium text-slate-300 flex items-center gap-1.5">
+                <i data-lucide="brain-circuit" class="w-3.5 h-3.5 text-purple-400"></i> Mental Energy
+              </span>
+              <span id="current-mood-text" class="text-[10px] text-purple-300 font-medium">Not checked in</span>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5">
+              <button type="button" onclick="setMood('High Energy', '⚡')" class="py-1.5 bg-purple-500/10 hover:bg-purple-500/30 border border-purple-500/20 rounded-lg text-xs transition-all flex flex-col items-center cursor-pointer"><span>⚡</span><span class="text-[9px] text-slate-400 mt-0.5">Peak</span></button>
+              <button type="button" onclick="setMood('Balanced', '🧘')" class="py-1.5 bg-purple-500/10 hover:bg-purple-500/30 border border-purple-500/20 rounded-lg text-xs transition-all flex flex-col items-center cursor-pointer"><span>🧘</span><span class="text-[9px] text-slate-400 mt-0.5">Calm</span></button>
+              <button type="button" onclick="setMood('Fatigued', '😴')" class="py-1.5 bg-purple-500/10 hover:bg-purple-500/30 border border-purple-500/20 rounded-lg text-xs transition-all flex flex-col items-center cursor-pointer"><span>😴</span><span class="text-[9px] text-slate-400 mt-0.5">Tired</span></button>
+              <button type="button" onclick="setMood('Stressed', '🔥')" class="py-1.5 bg-purple-500/10 hover:bg-purple-500/30 border border-purple-500/20 rounded-lg text-xs transition-all flex flex-col items-center cursor-pointer"><span>🔥</span><span class="text-[9px] text-slate-400 mt-0.5">Stress</span></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. DAILY MOTIVATION WIDGET -->
+        <div class="md:col-span-3 glass-panel p-5 rounded-2xl flex flex-col justify-between gap-3 relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4 text-amber-400 animate-pulse"></i>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Daily Motivation</h3>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="copyQuote()" title="Copy Quote" class="p-1.5 rounded-lg text-slate-400 hover:text-purple-300 hover:bg-white/5 transition-all cursor-pointer">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              </button>
+              <button type="button" onclick="shuffleNextQuote()" title="Shuffle Quote" class="p-1.5 rounded-lg text-slate-400 hover:text-purple-300 hover:bg-white/5 transition-all cursor-pointer">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-center py-1">
+            <blockquote id="quote-text" class="text-sm sm:text-base font-medium text-slate-100 italic leading-relaxed">"Loading daily motivation..."</blockquote>
+            <p id="quote-author" class="text-xs font-semibold text-purple-400 mt-2 self-end">— ...</p>
+          </div>
+
+          <div class="flex items-center justify-between border-t border-white/10 pt-2.5">
+            <span id="quote-category" class="text-[10px] font-medium text-slate-400 bg-slate-800/60 px-2 py-0.5 rounded-md border border-white/5">Focus &amp; Discipline</span>
+            <span class="text-[10px] text-slate-500 italic">Updates daily</span>
+          </div>
+        </div>
+
       </div>
-      <div class="flex flex-col items-center">
-        <label class="text-[10px] text-slate-400 mb-1">Mins</label>
-        <input type="number" id="timer-mins" min="0" max="59" value="25" class="w-full bg-slate-800/80 border border-white/10 rounded-lg py-1 px-2 text-center text-xs text-slate-100 font-bold focus:outline-none focus:border-purple-500">
+    </main>
+  </div>
+
+  <!-- ADD/EDIT SCHEDULE MODAL -->
+  <div id="schedule-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-white/10 rounded-2xl p-6 w-full max-w-md shadow-2xl relative">
+      <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
+        <h3 id="schedule-modal-title" class="text-sm font-semibold text-slate-100">Add Schedule Event</h3>
+        <button type="button" onclick="closeScheduleModal()" class="text-slate-400 hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
       </div>
-      <div class="flex flex-col items-center">
-        <label class="text-[10px] text-slate-400 mb-1">Secs</label>
-        <input type="number" id="timer-secs" min="0" max="59" value="0" class="w-full bg-slate-800/80 border border-white/10 rounded-lg py-1 px-2 text-center text-xs text-slate-100 font-bold focus:outline-none focus:border-purple-500">
-      </div>
-    </div>
 
-    <!-- Alarm Label Input -->
-    <input type="text" id="timer-label" placeholder="Schedule/Task Name (e.g. Study Physics)" class="w-full max-w-[220px] bg-slate-800/50 border border-white/10 rounded-lg py-1 px-2 text-center text-[11px] text-slate-300 mt-3 focus:outline-none focus:border-purple-500 placeholder:text-slate-500">
-  </div>
-
-  <!-- Controls Footer -->
-  <div class="flex items-center justify-center gap-3 pt-3 border-t border-white/10">
-    <button id="btn-start-timer" onclick="startTimer()" class="flex-1 max-w-[100px] py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-lg shadow-purple-600/20">
-      <i data-lucide="play" class="w-3.5 h-3.5"></i> Start
-    </button>
-    <button id="btn-pause-timer" onclick="pauseTimer()" class="hidden flex-1 max-w-[100px] py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold transition-all cursor-pointer items-center justify-center gap-1.5 shadow-lg shadow-amber-600/20">
-      <i data-lucide="pause" class="w-3.5 h-3.5"></i> Pause
-    </button>
-    <button onclick="resetTimer()" class="p-2 rounded-xl bg-slate-800/80 hover:bg-white/10 text-slate-400 hover:text-slate-200 transition-all cursor-pointer border border-white/5" title="Reset">
-      <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-    </button>
-  </div>
-
-</div>
-
-
-        
-
-        
-        
-              <!-- QUICK NOTES WIDGET -->
-<div class="glass-panel p-5 rounded-2xl flex flex-col justify-between gap-4">
-  <!-- Header -->
-  <div class="flex items-center justify-between">
-    <div class="flex items-center gap-2">
-      <i data-lucide="file-text" class="w-4 h-4 text-purple-400"></i>
-      <h3 class="text-sm font-semibold text-slate-100">Quick Notes</h3>
-    </div>
-    <button onclick="addQuickNote()" class="w-6 h-6 rounded-full bg-white/10 hover:bg-purple-600 flex items-center justify-center text-slate-300 hover:text-white transition-all cursor-pointer" title="Add Note">
-      <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-    </button>
-  </div>
-
-  <!-- Note Input Field (Hidden by default, toggles on + click) -->
-  <div id="note-input-container" class="hidden">
-    <div class="flex gap-2">
-      <input type="text" id="new-note-text" placeholder="Type a bullet note..." 
-             onkeydown="if(event.key === 'Enter') saveNewNote()"
-             class="w-full bg-slate-800/80 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-purple-500">
-      <button onclick="saveNewNote()" class="px-3 py-1.5 bg-purple-600 rounded-xl text-xs font-medium text-white hover:bg-purple-500">Add</button>
+      <form id="schedule-form" onsubmit="handleSaveSchedule(event)" class="space-y-4">
+        <input type="hidden" id="schedule-id-input">
+        <div>
+          <label for="schedule-title-input" class="block text-xs font-medium text-slate-400 mb-1">Event Title</label>
+          <input type="text" id="schedule-title-input" required placeholder="e.g. Physics Lecture" class="w-full bg-slate-800/80 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-purple-500">
+        </div>
+        <div>
+          <label for="schedule-subtitle-input" class="block text-xs font-medium text-slate-400 mb-1">Subtitle / Note</label>
+          <input type="text" id="schedule-subtitle-input" placeholder="e.g. Quantum Mechanics" class="w-full bg-slate-800/80 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-purple-500">
+        </div>
+        <div>
+          <label for="schedule-date-input" class="block text-xs font-medium text-slate-400 mb-1">Date</label>
+          <input type="date" id="schedule-date-input" required class="w-full bg-slate-800/80 border border-white/10 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-purple-500 [color-scheme:dark]">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="schedule-start-input" class="block text-xs font-medium text-slate-400 mb-1">Start Time</label>
+            <input type="time" id="schedule-start-input" required class="w-full bg-slate-800/80 border border-white/10 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-purple-500 [color-scheme:dark]">
+          </div>
+          <div>
+            <label for="schedule-end-input" class="block text-xs font-medium text-slate-400 mb-1">End Time</label>
+            <input type="time" id="schedule-end-input" required class="w-full bg-slate-800/80 border border-white/10 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-purple-500 [color-scheme:dark]">
+          </div>
+        </div>
+        <div>
+          <span class="block text-xs font-medium text-slate-400 mb-1.5">Accent Color</span>
+          <div class="flex gap-3">
+            <label class="cursor-pointer flex items-center gap-1.5 text-xs text-slate-300"><input type="radio" name="schedule-color" value="border-purple-500" checked class="accent-purple-500"> Purple</label>
+            <label class="cursor-pointer flex items-center gap-1.5 text-xs text-slate-300"><input type="radio" name="schedule-color" value="border-blue-500" class="accent-blue-500"> Blue</label>
+            <label class="cursor-pointer flex items-center gap-1.5 text-xs text-slate-300"><input type="radio" name="schedule-color" value="border-amber-500" class="accent-amber-500"> Amber</label>
+            <label class="cursor-pointer flex items-center gap-1.5 text-xs text-slate-300"><input type="radio" name="schedule-color" value="border-emerald-500" class="accent-emerald-500"> Green</label>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-white/10">
+          <button type="button" onclick="closeScheduleModal()" class="px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:bg-white/5 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-medium text-white bg-purple-600 hover:bg-purple-500 transition-all shadow-lg shadow-purple-600/30 cursor-pointer">Save Event</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <!-- Bullet Points List -->
-  <ul id="quick-notes-list" class="space-y-2 text-xs text-slate-300 min-h-[100px]">
-    <!-- Dynamic note items render here -->
-  </ul>
-
-  <!-- Bottom Motivational Banner -->
-  <div class="pt-3 border-t border-white/5 text-center">
-    <p class="text-[11px] text-purple-300 font-medium">Keep going! You're doing great. 💜</p>
-  </div>
-</div>
-<!-- DAILY MOTIVATION WIDGET -->
-<div class="glass-panel p-5 rounded-2xl flex flex-col justify-between gap-3 relative overflow-hidden h-full min-h-[160px]">
-  
-  <!-- Header -->
-  <div class="flex items-center justify-between">
-    <div class="flex items-center gap-2">
-      <i data-lucide="sparkles" class="w-4 h-4 text-amber-400 animate-pulse"></i>
-      <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Daily Motivation</h3>
-    </div>
-    
-    <div class="flex items-center gap-1">
-      <button onclick="copyQuote()" title="Copy Quote" class="p-1.5 rounded-lg text-slate-400 hover:text-purple-300 hover:bg-white/5 transition-all cursor-pointer">
-        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-      </button>
-      <button onclick="shuffleNextQuote()" title="Shuffle Quote" class="p-1.5 rounded-lg text-slate-400 hover:text-purple-300 hover:bg-white/5 transition-all cursor-pointer">
-        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-      </button>
-    </div>
-  </div>
-
-  <!-- Quote & Author Body -->
-  <div class="flex flex-col justify-center my-auto py-1">
-    <blockquote id="quote-text" class="text-xs sm:text-sm font-medium text-slate-100 italic leading-relaxed">
-      "Loading daily motivation..."
-    </blockquote>
-    <p id="quote-author" class="text-[11px] font-semibold text-purple-400 mt-2 self-end">
-      — ...
-    </p>
-  </div>
-
-  <!-- Category Tag Footer -->
-  <div class="flex items-center justify-between border-t border-white/10 pt-2.5 mt-1">
-    <span id="quote-category" class="text-[10px] font-medium text-slate-400 bg-slate-800/60 px-2 py-0.5 rounded-md border border-white/5">
-      Focus & Discipline
-    </span>
-    <span class="text-[10px] text-slate-500 italic">Updates daily</span>
-  </div>
-
-</div>
-
-
-        <!-- HEALTH MANAGEMENT WIDGET -->
-<div class="glass-panel p-5 rounded-2xl flex flex-col justify-between gap-4 h-full">
-  
-  <!-- Header & Reset -->
-  <div class="flex items-center justify-between border-b border-white/10 pb-3">
-    <div class="flex items-center gap-2">
-      <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
-        <i data-lucide="heart-pulse" class="w-4 h-4"></i>
-      </div>
-      <h3 class="text-xs font-semibold text-slate-200 tracking-wide">Health & Wellness</h3>
-    </div>
-    <button onclick="resetHealthData()" class="text-[10px] text-slate-400 hover:text-slate-200 transition-colors" title="Reset Daily Progress">
-      Reset Daily
-    </button>
-  </div>
-
-  <!-- Physical Health: Hydration & Movement Progress -->
-  <div class="grid grid-cols-2 gap-3">
-    
-    <!-- Hydration (Water Tracker) -->
-    <div class="bg-slate-900/40 p-3 rounded-xl border border-white/5 flex flex-col justify-between">
-      <div class="flex items-center justify-between mb-1">
-        <span class="text-[11px] font-medium text-slate-300 flex items-center gap-1.5">
-          <i data-lucide="droplet" class="w-3.5 h-3.5 text-sky-400"></i> Hydration
-        </span>
-        <span id="water-count-text" class="text-[10px] text-slate-400">0/8 Cups</span>
-      </div>
-      <!-- Progress Bar -->
-      <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden my-2">
-        <div id="water-bar" class="bg-sky-400 h-full transition-all duration-300" style="width: 0%"></div>
-      </div>
-      <!-- 1-Tap Button -->
-      <button onclick="addWater()" class="w-full py-1.5 bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/30 rounded-lg text-[11px] font-medium transition-all flex items-center justify-center gap-1 cursor-pointer">
-        <i data-lucide="plus" class="w-3 h-3"></i> +1 Cup (250ml)
-      </button>
-    </div>
-
-    <!-- Movement / Steps Tracker -->
-    <div class="bg-slate-900/40 p-3 rounded-xl border border-white/5 flex flex-col justify-between">
-      <div class="flex items-center justify-between mb-1">
-        <span class="text-[11px] font-medium text-slate-300 flex items-center gap-1.5">
-          <i data-lucide="footprints" class="w-3.5 h-3.5 text-emerald-400"></i> Movement
-        </span>
-        <span id="step-count-text" class="text-[10px] text-slate-400">0/6k Steps</span>
-      </div>
-      <!-- Progress Bar -->
-      <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden my-2">
-        <div id="step-bar" class="bg-emerald-400 h-full transition-all duration-300" style="width: 0%"></div>
-      </div>
-      <!-- 1-Tap Button -->
-      <button onclick="addSteps(1000)" class="w-full py-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 rounded-lg text-[11px] font-medium transition-all flex items-center justify-center gap-1 cursor-pointer">
-        <i data-lucide="plus" class="w-3 h-3"></i> +1,000 Steps
-      </button>
-    </div>
-
-  </div>
-
-  <!-- Ergonomics & Strain Prevention: 20-20-20 Rule Timer & Posture Check -->
-  <div class="bg-slate-900/40 p-3 rounded-xl border border-white/5 flex items-center justify-between">
-    <div class="flex items-center gap-2.5">
-      <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
-        <i data-lucide="eye" class="w-4 h-4"></i>
-      </div>
-      <div class="flex flex-col">
-        <span class="text-xs font-medium text-slate-200">20-20-20 Vision & Posture</span>
-        <span id="eye-timer-display" class="text-[10px] text-slate-400">Next break in 20:00</span>
-      </div>
-    </div>
-    <div class="flex items-center gap-1.5">
-      <button onclick="toggleEyeTimer()" id="eye-timer-btn" class="px-2.5 py-1 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 rounded-lg text-[10px] font-semibold transition-all cursor-pointer">
-        Start Timer
-      </button>
-      <button onclick="checkPosture()" class="p-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-[10px] transition-all cursor-pointer" title="Posture Check">
-        <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
-      </button>
-    </div>
-  </div>
-
-  <!-- Mental Energy: Minimalist Mood / Stress Check-in -->
-  <div class="bg-slate-900/40 p-3 rounded-xl border border-white/5 flex flex-col gap-2">
-    <div class="flex items-center justify-between">
-      <span class="text-[11px] font-medium text-slate-300 flex items-center gap-1.5">
-        <i data-lucide="brain-circuit" class="w-3.5 h-3.5 text-purple-400"></i> Mental Energy
-      </span>
-      <span id="current-mood-text" class="text-[10px] text-purple-300 font-medium">Not checked in</span>
-    </div>
-    
-    <!-- 1-Tap Mood Selector Buttons -->
-    <div class="grid grid-cols-4 gap-1.5">
-      <button onclick="setMood('High Energy', '⚡')" class="py-1.5 bg-purple-500/10 hover:bg-purple-500/30 border border-purple-500/20 rounded-lg text-xs transition-all flex flex-col items-center cursor-pointer" title="Peak Focus">
-        <span>⚡</span>
-        <span class="text-[9px] text-slate-400 mt-0.5">Peak</span>
-      </button>
-      <button onclick="setMood('Balanced', '🧘')" class="py-1.5 bg-purple-500/10 hover:bg-purple-500/30 border border-purple-500/20 rounded-lg text-xs transition-all flex flex-col items-center cursor-pointer" title="Calm & Steady">
-        <span>🧘</span>
-        <span class="text-[9px] text-slate-400 mt-0.5">Calm</span>
-      </button>
-      <button onclick="setMood('Fatigued', '😴')" class="py-1.5 bg-purple-500/10 hover:bg-purple-500/30 border border-purple-500/20 rounded-lg text-xs transition-all flex flex-col items-center cursor-pointer" title="Low Energy">
-        <span>😴</span>
-        <span class="text-[9px] text-slate-400 mt-0.5">Tired</span>
-      </button>
-      <button onclick="setMood('Stressed', '🔥')" class="py-1.5 bg-purple-500/10 hover:bg-purple-500/30 border border-purple-500/20 rounded-lg text-xs transition-all flex flex-col items-center cursor-pointer" title="High Stress">
-        <span>🔥</span>
-        <span class="text-[9px] text-slate-400 mt-0.5">Stress</span>
-      </button>
-    </div>
-  </div>
-
-</div>
-
-   
-
-  
   <!-- ADD TASK MODAL -->
   <div id="task-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="glass-panel max-w-md w-full p-6 rounded-2xl flex flex-col gap-4">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-bold">Add New Task</h3>
-        <button id="close-modal-btn" class="text-slate-400 hover:text-white">
+        <button id="close-modal-btn" type="button" class="text-slate-400 hover:text-white cursor-pointer">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <input 
-        type="text" 
-        id="task-title-input" 
-        placeholder="What do you need to focus on?" 
-        class="glass-input w-full px-4 py-3 rounded-xl focus:outline-none text-sm text-white placeholder-slate-500"
-      >
+      <input type="text" id="task-title-input" placeholder="What do you need to focus on?" class="glass-input w-full px-4 py-3 rounded-xl focus:outline-none text-sm text-white placeholder-slate-500">
 
       <div class="flex flex-col gap-2">
-        <label class="text-xs text-slate-300 font-medium">Priority Level</label>
+        <label for="task-priority-input" class="text-xs text-slate-300 font-medium">Priority Level</label>
         <select id="task-priority-input" class="glass-input w-full px-4 py-3 rounded-xl focus:outline-none text-sm text-slate-200 bg-[#0c1027]">
           <option value="High">High Priority</option>
           <option value="Medium" selected>Medium Priority</option>
@@ -683,357 +572,279 @@
         </select>
       </div>
 
-      <button id="save-task-btn" class="glow-btn mt-2 w-full py-3 rounded-xl font-semibold text-white bg-linear-to-r from-purple-600 to-cyan-500 hover:opacity-90 transition-all">
+      <button id="save-task-btn" type="button" class="glow-btn mt-2 w-full py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-purple-600 to-cyan-500 hover:opacity-90 transition-all cursor-pointer">
         Save Task
       </button>
     </div>
   </div>
-  <!-- ADD RESOURCE MODAL POPUP -->
-<div id="resource-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-  <div class="glass-panel max-w-md w-full p-6 rounded-2xl flex flex-col gap-4">
-    <div class="flex items-center justify-between">
-      <h3 class="text-lg font-bold text-white">Add Study Resource</h3>
-      <button id="close-resource-modal-btn" class="text-slate-400 hover:text-white">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-    </div>
 
-    <input 
-      type="text" 
-      id="resource-title-input" 
-      placeholder="Resource Title (e.g., React Documentation)" 
-      class="glass-input w-full px-4 py-3 rounded-xl focus:outline-none text-sm text-white placeholder-slate-500"
-    />
-
-    <input 
-      type="url" 
-      id="resource-url-input" 
-      placeholder="URL Link (https://...)" 
-      class="glass-input w-full px-4 py-3 rounded-xl focus:outline-none text-sm text-white placeholder-slate-500"
-    />
-
-    <button id="save-resource-btn" class="glow-btn mt-2 w-full py-3 rounded-xl font-semibold text-white bg-linear-to-r from-purple-600 to-cyan-500 hover:opacity-90 transition-all">
-      Save Resource
-    </button>
-  </div>
-</div>
-<!-- THEME MODAL POPUP -->
-<div id="theme-modal" class="fixed inset-0 bg-black/70 backdrop-blur-md z-50 hidden items-center justify-center p-4">
-  <div class="glass-panel max-w-md w-full p-6 rounded-2xl flex flex-col gap-5 border border-white/10">
-    <div class="flex items-center justify-between">
-      <div>
-        <h3 class="text-lg font-bold text-white">Themes & Visuals</h3>
-        <p class="text-xs text-slate-400">Customize your workspace ambience</p>
-      </div>
-      <button onclick="closeThemeModal()" class="text-slate-400 hover:text-white cursor-pointer">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-    </div>
-
-    <!-- Theme Preset Buttons -->
-    <div class="grid grid-cols-2 gap-3">
-      <button onclick="setTheme('cyber-purple')" class="glass-input p-3 rounded-xl flex items-center gap-3 hover:border-purple-500 transition-all cursor-pointer">
-        <div class="w-6 h-6 rounded-full bg-linear-to-tr from-purple-600 to-cyan-400"></div>
-        <span class="text-xs font-semibold text-slate-200">Cyber Glow</span>
-      </button>
-
-      <button onclick="setTheme('sunset-coral')" class="glass-input p-3 rounded-xl flex items-center gap-3 hover:border-rose-500 transition-all cursor-pointer">
-        <div class="w-6 h-6 rounded-full bg-linear-to-tr from-rose-500 to-amber-400"></div>
-        <span class="text-xs font-semibold text-slate-200">Sunset Coral</span>
-      </button>
-
-      <button onclick="setTheme('emerald-aurora')" class="glass-input p-3 rounded-xl flex items-center gap-3 hover:border-emerald-500 transition-all cursor-pointer">
-        <div class="w-6 h-6 rounded-full bg-linear-to-tr from-emerald-500 to-teal-300"></div>
-        <span class="text-xs font-semibold text-slate-200">Emerald Aurora</span>
-      </button>
-
-      <button onclick="setTheme('midnight-blue')" class="glass-input p-3 rounded-xl flex items-center gap-3 hover:border-blue-500 transition-all cursor-pointer">
-        <div class="w-6 h-6 rounded-full bg-linear-to-tr from-blue-600 to-indigo-400"></div>
-        <span class="text-xs font-semibold text-slate-200">Deep Ocean</span>
-      </button>
-    </div>
-  </div>
-</div>
-<!-- USER NAME MODAL -->
-<div id="name-modal" class="fixed inset-0 bg-black/70 backdrop-blur-md z-50 hidden items-center justify-center p-4">
-  <div class="glass-panel max-w-sm w-full p-6 rounded-2xl flex flex-col gap-4 border border-white/10">
-    <div>
-      <h3 class="text-lg font-bold text-white">Welcome!</h3>
-      <p class="text-xs text-slate-400">What should we call you?</p>
-    </div>
-
-    <input 
-      type="text" 
-      id="name-input" 
-      placeholder="Enter your name..." 
-      class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-all text-sm"
-      onkeyup="if(event.key === 'Enter') saveUserName()"
-    />
-
-    <button 
-      onclick="saveUserName()" 
-      class="glow-btn w-full py-3 rounded-xl font-semibold text-sm text-white transition-all cursor-pointer"
-    >
-      Save & Continue
-    </button>
-  </div>
-</div>
-<!-- ADD HABIT MODAL -->
-<div id="add-habit-modal" class="fixed inset-0 bg-black/70 backdrop-blur-md z-50 hidden items-center justify-center p-4">
-  <div class="glass-panel max-w-sm w-full p-6 rounded-2xl flex flex-col gap-4 border border-white/10">
-    <div class="flex items-center justify-between">
-      <h3 class="text-lg font-bold text-white">Add New Habit</h3>
-      <button onclick="closeAddHabitModal()" class="text-slate-400 hover:text-white cursor-pointer">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-    </div>
-
-    <input 
-      type="text" 
-      id="habit-title-input" 
-      placeholder="Habit title (e.g., Reading, Workout)..." 
-      class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-all text-sm"
-      onkeyup="if(event.key === 'Enter') createNewHabit()"
-    />
-
-    <button 
-      onclick="createNewHabit()" 
-      class="glow-btn w-full py-3 rounded-xl font-semibold text-sm text-white transition-all cursor-pointer"
-    >
-      Save Habit
-    </button>
-  </div>
-</div>
-<!-- SLIDE-OUT PROFILE & ACCOUNT PANEL (Bottom-Left Universal Pattern) -->
-<div id="account-panel" class="fixed inset-y-0 left-0 w-80 bg-slate-900/95 backdrop-blur-xl border-r border-white/10 z-50 transform -translate-x-full transition-transform duration-300 p-6 flex flex-col justify-between">
-  <div>
-    <div class="flex items-center justify-between mb-6">
-      <h3 class="text-sm font-semibold text-slate-200">Account & Gamification</h3>
-      <button onclick="toggleAccountPanel()" class="text-slate-400 hover:text-white cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
-    </div>
-    
-    <!-- Level & XP Stats Card -->
-    <div class="p-4 rounded-xl bg-purple-900/30 border border-purple-500/30 mb-6">
-      <div class="flex justify-between items-center mb-2">
-        <span class="text-xs font-semibold text-purple-300">Level 5 Scholar</span>
-        <span id="user-xp-text" class="text-xs text-slate-400">450 / 500 XP</span>
-      </div>
-      <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
-        <div id="user-xp-bar" class="bg-linear-to-r from-purple-500 to-indigo-500 h-2 rounded-full transition-all duration-500" style="width: 90%;"></div>
-      </div>
-    </div>
-
-    <!-- User Settings Options -->
-    <div class="space-y-3 text-xs text-slate-300">
-      <button class="w-full text-left py-2 px-3 rounded-lg hover:bg-white/5 flex items-center gap-2 cursor-pointer"><i data-lucide="user" class="w-4 h-4"></i> Edit Profile</button>
-      <button class="w-full text-left py-2 px-3 rounded-lg hover:bg-white/5 flex items-center gap-2 cursor-pointer"><i data-lucide="bell" class="w-4 h-4"></i> Preference Reminders</button>
-    </div>
-  </div>
-
-  <button onclick="localStorage.clear(); location.reload();" class="text-xs text-rose-400 hover:text-rose-300 flex items-center gap-2 cursor-pointer py-2 px-3"><i data-lucide="log-out" class="w-4 h-4"></i> Reset Dashboard Data</button>
-</div>
-
-<!-- SLIDE-OUT NOTIFICATION CENTER -->
-<div id="notification-center" class="fixed top-4 right-4 w-80 bg-slate-900/95 backdrop-blur-xl border border-white/10 rounded-2xl z-50 hidden p-4 shadow-2xl">
-  <div class="flex items-center justify-between pb-3 border-b border-white/10 mb-3">
-    <div class="flex items-center gap-2">
-      <i data-lucide="bell" class="w-4 h-4 text-purple-400"></i>
-      <h4 class="text-xs font-semibold text-slate-200">Upcoming Alerts</h4>
-    </div>
-    <button onclick="toggleNotificationCenter()" class="text-slate-400 hover:text-white cursor-pointer"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
-  </div>
-  
-  <div id="notification-list" class="space-y-2 text-xs">
-    <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-300 flex items-start gap-2">
-      <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5"></i>
-      <span>Data Structures Assignment due in <strong>less than 2 hours</strong>!</span>
-    </div>
-    <div class="p-2.5 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-300 flex items-start gap-2">
-      <i data-lucide="flame" class="w-4 h-4 shrink-0 mt-0.5"></i>
-      <span>Don't lose your 5-day Study habit streak!</span>
-    </div>
-  </div>
-</div>
-
-<!-- MOBILE FULLSCREEN MODAL MENU -->
-<div id="mobile-nav-modal" class="fixed inset-0 z-[999] hidden flex-col justify-start gap-6 bg-slate-950/90 backdrop-blur-2xl p-6 pb-24 overflow-y-auto transition-all duration-300">
-  
-  <!-- Modal Header -->
-  <div class="flex items-center justify-between border-b border-white/10 pb-4">
-    <div class="flex items-center gap-2.5">
-      <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-purple-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-purple-500/30">
-        <i data-lucide="layout-grid" class="w-4 h-4 text-white"></i>
-      </div>
-      <span class="font-extrabold text-slate-100 text-base">Apex Space Menu</span>
-    </div>
-    
-    <button onclick="toggleMobileMenu()" class="w-10 h-10 rounded-xl bg-slate-800/80 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-lg active:scale-95 transition-all">
-      ✕
-    </button>
-  </div>
-
-  <!-- Modal Content Body -->
-  <div class="flex flex-col gap-5 py-6">
-    
-    <!-- GAMIFIED PROGRESS & STREAK WIDGET -->
-    <div class="p-4 rounded-2xl bg-slate-900/80 border border-white/10 flex items-center justify-between gap-4 shadow-xl">
-      <!-- Circular Ring -->
-      <div class="relative w-14 h-14 flex items-center justify-center shrink-0">
-        <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
-          <path class="text-slate-800 stroke-current" stroke-width="3.5" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
-          <path id="progress-ring" class="text-purple-500 stroke-current transition-all duration-700 ease-out" stroke-dasharray="0, 100" stroke-width="3.5" stroke-linecap="round" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
-        </svg>
-        <div class="absolute inset-0 flex items-center justify-center text-center">
-          <span id="score-num" class="text-[10px] font-extrabold text-slate-100 font-mono">0%</span>
-    </div>
-  </div>
-      
-      <!-- Text & Streak -->
-      <div class="flex flex-col gap-1.5 flex-1">
-        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Productivity Score</span>
-        <div class="bg-slate-950/80 border border-white/10 rounded-xl px-2.5 py-1 flex items-center justify-between">
-      <div class="flex items-center gap-1.5">
-        <span class="text-xs shrink-0 animate-bounce">🔥</span>
-        <span class="text-[11px] font-bold text-amber-400 whitespace-nowrap">Streak</span>
-      </div>
-      <span id="streak-count" class="text-[11px] font-mono font-extrabold text-slate-100 whitespace-nowrap">1 Day</span>
-    </div>
-  </div>
-
-</div>
-  
-
-    <!-- CORE NAVIGATION BUTTONS -->
-    <div class="flex flex-col gap-2.5">
-      <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-1">Navigation</span>
-      <!-- CGPA CALCULATOR -->
-      <button onclick="openCgpaModal(); toggleMobileMenu();" class="p-3.5 rounded-2xl bg-slate-900/80 hover:bg-slate-800 border border-white/10 text-slate-200 flex items-center gap-3.5 font-medium text-sm transition-all cursor-pointer w-full">
-  <i data-lucide="graduation-cap" class="w-5 h-5 text-amber-400"></i>
-  <span>CGPA Calculator</span>
-</button>
-      <!-- Themes Button -->
-<button onclick="openThemeModal(); toggleMobileMenu();" class="p-3.5 rounded-2xl bg-slate-900/80 hover:bg-slate-800 border border-white/10 text-slate-200 flex items-center gap-3.5 font-medium text-sm transition-all cursor-pointer w-full">
-  <i data-lucide="palette" class="w-5 h-5 text-purple-400"></i>
-  <span>Themes</span>
-</button>
-
-      <button onclick="openSettingsModal()" class="p-3.5 rounded-2xl bg-slate-900/80 border border-white/10 hover:bg-slate-800 text-slate-200 flex items-center gap-3.5 font-semibold text-sm active:scale-98 transition-all">
-        <i data-lucide="settings" class="w-5 h-5 text-indigo-400"></i>
-        <span>Settings</span>
-      </button>
-      <!-- CENTERED POPUP MODAL BACKDROP -->
-<div id="settings-dropdown" class="hidden fixed inset-0 z-[9999] bg-black/60 backdrop-blur-md items-center justify-center p-4">
-  <div class="w-full max-w-sm bg-slate-900/95 border border-white/10 rounded-2xl p-5 shadow-2xl flex flex-col gap-4 relative">
-    
-    <!-- Header -->
-    <div class="flex items-center justify-between pb-3 border-b border-white/10">
-      <div>
-        <h3 class="text-base font-bold text-slate-100 flex items-center gap-2">
-          <i data-lucide="sliders" class="w-4 h-4 text-purple-400"></i> Settings
-        </h3>
-        <p class="text-xs text-slate-400 mt-0.5">Manage workspace preferences & security</p>
-      </div>
-      <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-all text-sm">✕</button>
-    </div>
-
-    <!-- Option 1: Reset Dashboard -->
-    <div class="flex flex-col gap-1.5">
-      <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Storage & Data</span>
-      <button onclick="handleResetDashboard()" class="w-full text-left p-3 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-300 text-xs font-medium transition-all flex items-center gap-3 cursor-pointer">
-        <i data-lucide="rotate-ccw" class="w-4 h-4 text-red-400 shrink-0"></i>
-        <div>
-          <div class="font-semibold">Reset Dashboard</div>
-          <div class="text-[10px] text-red-300/70">Wipe saved data and restore layout</div>
-        </div>
-      </button>
-    </div>
-
-    <!-- Option 2: Reset Password -->
-    <div class="flex flex-col gap-1.5">
-      <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Account Security</span>
-      <button onclick="handleResetPassword()" class="w-full text-left p-3 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-slate-200 text-xs font-medium transition-all flex items-center gap-3 cursor-pointer">
-        <i data-lucide="key-round" class="w-4 h-4 text-amber-400 shrink-0"></i>
-        <div>
-          <div class="font-semibold">Reset Password</div>
-          <div class="text-[10px] text-slate-400">Update your access credentials</div>
-        </div>
-      </button>
-    </div>
-
-  </div>
-</div>
-
-
-  <!-- Modal Footer (Sign Out) -->
-  <div class="pt-4 border-t border-white/10">
-    <button id="logout-btn" class="w-full p-3.5 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20 flex items-center justify-center gap-2 font-bold text-sm active:scale-95 transition-all">
-      <i data-lucide="log-out" class="w-5 h-5"></i>
-      <span>Sign Out</span>
-    </button>
-  </div>
-
-</div>
-<!-- CGPA CALCULATOR MODAL -->
-<div id="cgpa-modal" class="hidden fixed inset-0 z-[9999] bg-black/60 backdrop-blur-md items-center justify-center p-4">
-  <div class="w-full max-w-md bg-slate-900/95 border border-white/10 rounded-2xl p-5 shadow-2xl flex flex-col gap-4 relative max-h-[90vh] overflow-y-auto">
-    
-    <!-- Header -->
-    <div class="flex items-center justify-between pb-3 border-b border-white/10">
-      <div>
-        <h3 class="text-base font-bold text-slate-100 flex items-center gap-2">
-          <i data-lucide="graduation-cap" class="w-4 h-4 text-amber-400"></i> CGPA Calculator
-        </h3>
-        <p class="text-xs text-slate-400 mt-0.5">Calculate semester GPA & cumulative score</p>
-      </div>
-      <button onclick="closeCgpaModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-all text-sm cursor-pointer">✕</button>
-    </div>
-
-    <!-- Overall Results Summary -->
-    <div class="grid grid-cols-2 gap-3 bg-slate-950/60 p-3.5 rounded-xl border border-white/5">
-      <div class="flex flex-col">
-        <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Cumulative CGPA</span>
-        <span id="calc-cgpa-score" class="text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400 font-mono mt-0.5">0.00</span>
-      </div>
-      <div class="flex flex-col text-right">
-        <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Total Units</span>
-        <span id="calc-total-units" class="text-xl font-extrabold text-slate-200 font-mono mt-0.5">0</span>
-      </div>
-    </div>
-
-    <!-- Semester Inputs Area -->
-    <div class="flex flex-col gap-3">
+  <!-- THEME MODAL POPUP -->
+  <div id="theme-modal" class="fixed inset-0 bg-black/70 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="glass-panel max-w-md w-full p-6 rounded-2xl flex flex-col gap-5 border border-white/10">
       <div class="flex items-center justify-between">
-        <span class="text-[11px] font-semibold text-slate-300">Semesters</span>
-        <button onclick="addSimpleSemester()" class="text-[11px] text-purple-400 hover:text-purple-300 font-medium flex items-center gap-1 cursor-pointer">+ Add Semester</button>
+        <div>
+          <h3 class="text-lg font-bold text-white">Themes &amp; Visuals</h3>
+          <p class="text-xs text-slate-400">Customize your workspace ambience</p>
+        </div>
+        <button type="button" onclick="closeThemeModal()" class="text-slate-400 hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
       </div>
 
-      <!-- Semesters dynamic list wrapper -->
-      <div id="simple-semesters-list" class="flex flex-col gap-3 max-h-[40vh] overflow-y-auto pr-1">
-        <!-- Injected via JavaScript -->
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" onclick="setTheme('cyber-purple')" class="glass-input p-3 rounded-xl flex items-center gap-3 hover:border-purple-500 transition-all cursor-pointer">
+          <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-purple-600 to-cyan-400"></div>
+          <span class="text-xs font-semibold text-slate-200">Cyber Glow</span>
+        </button>
+        <button type="button" onclick="setTheme('sunset-coral')" class="glass-input p-3 rounded-xl flex items-center gap-3 hover:border-rose-500 transition-all cursor-pointer">
+          <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-rose-500 to-amber-400"></div>
+          <span class="text-xs font-semibold text-slate-200">Sunset Coral</span>
+        </button>
+        <button type="button" onclick="setTheme('emerald-aurora')" class="glass-input p-3 rounded-xl flex items-center gap-3 hover:border-emerald-500 transition-all cursor-pointer">
+          <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-300"></div>
+          <span class="text-xs font-semibold text-slate-200">Emerald Aurora</span>
+        </button>
+        <button type="button" onclick="setTheme('midnight-blue')" class="glass-input p-3 rounded-xl flex items-center gap-3 hover:border-blue-500 transition-all cursor-pointer">
+          <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-400"></div>
+          <span class="text-xs font-semibold text-slate-200">Deep Ocean</span>
+        </button>
       </div>
     </div>
-
-    <!-- Action Buttons -->
-    <div class="flex items-center gap-2 pt-2 border-t border-white/10">
-      <button onclick="calculateSimpleCgpa()" class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-all shadow-lg shadow-purple-600/30 cursor-pointer">
-        Calculate Results
-      </button>
-      <button onclick="resetSimpleCgpa()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-all cursor-pointer" title="Reset">
-        Reset
-      </button>
-    </div>
-
   </div>
-</div>
 
+  <!-- USER NAME MODAL -->
+  <div id="name-modal" class="fixed inset-0 bg-black/70 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="glass-panel max-w-sm w-full p-6 rounded-2xl flex flex-col gap-4 border border-white/10">
+      <div>
+        <h3 class="text-lg font-bold text-white">Welcome!</h3>
+        <p class="text-xs text-slate-400">What should we call you?</p>
+      </div>
+      <input type="text" id="name-input" placeholder="Enter your name..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-all text-sm" onkeyup="if(event.key === 'Enter') saveUserName()">
+      <button type="button" onclick="saveUserName()" class="glow-btn w-full py-3 rounded-xl font-semibold text-sm text-white transition-all cursor-pointer">Save &amp; Continue</button>
+    </div>
+  </div>
 
+  <!-- ADD HABIT MODAL -->
+  <div id="add-habit-modal" class="fixed inset-0 bg-black/70 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="glass-panel max-w-sm w-full p-6 rounded-2xl flex flex-col gap-4 border border-white/10">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white">Add New Habit</h3>
+        <button type="button" onclick="closeAddHabitModal()" class="text-slate-400 hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <input type="text" id="habit-title-input" placeholder="Habit title (e.g., Reading, Workout)..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-all text-sm" onkeyup="if(event.key === 'Enter') createNewHabit()">
+      <button type="button" onclick="createNewHabit()" class="glow-btn w-full py-3 rounded-xl font-semibold text-sm text-white transition-all cursor-pointer">Save Habit</button>
+    </div>
+  </div>
 
+  <!-- SLIDE-OUT PROFILE & ACCOUNT PANEL -->
+  <div id="account-panel" class="fixed inset-y-0 left-0 w-80 bg-slate-900/95 backdrop-blur-xl border-r border-white/10 z-50 transform -translate-x-full transition-transform duration-300 p-6 flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-sm font-semibold text-slate-200">Account &amp; Gamification</h3>
+        <button type="button" onclick="toggleAccountPanel()" class="text-slate-400 hover:text-white cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
 
+      <div class="p-4 rounded-xl bg-purple-900/30 border border-purple-500/30 mb-6">
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-xs font-semibold text-purple-300">Level 5 Scholar</span>
+          <span id="user-xp-text" class="text-xs text-slate-400">450 / 500 XP</span>
+        </div>
+        <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+          <div id="user-xp-bar" class="bg-gradient-to-r from-purple-500 to-indigo-500 h-2 rounded-full transition-all duration-500" style="width: 90%;"></div>
+        </div>
+      </div>
 
-     
+      <div class="space-y-3 text-xs text-slate-300">
+        <button type="button" onclick="toggleAccountPanel(); openNameModal();" class="w-full text-left py-2 px-3 rounded-lg hover:bg-white/5 flex items-center gap-2 cursor-pointer"><i data-lucide="user" class="w-4 h-4"></i> Edit Display Name</button>
+        <button type="button" onclick="toggleAccountPanel(); toggleNotificationCenter();" class="w-full text-left py-2 px-3 rounded-lg hover:bg-white/5 flex items-center gap-2 cursor-pointer"><i data-lucide="bell" class="w-4 h-4"></i> View Active Alerts</button>
+      </div>
+    </div>
+
+    <button type="button" onclick="handleResetDashboard()" class="text-xs text-rose-400 hover:text-rose-300 flex items-center gap-2 cursor-pointer py-2 px-3"><i data-lucide="log-out" class="w-4 h-4"></i> Reset Dashboard Data</button>
+  </div>
+
+  <!-- SLIDE-OUT NOTIFICATION CENTER -->
+  <div id="notification-center" class="fixed top-4 right-4 w-80 bg-slate-900/95 backdrop-blur-xl border border-white/10 rounded-2xl z-50 hidden p-4 shadow-2xl">
+    <div class="flex items-center justify-between pb-3 border-b border-white/10 mb-3">
+      <div class="flex items-center gap-2">
+        <i data-lucide="bell" class="w-4 h-4 text-purple-400"></i>
+        <h4 class="text-xs font-semibold text-slate-200">Upcoming Alerts</h4>
+      </div>
+      <button type="button" onclick="toggleNotificationCenter()" class="text-slate-400 hover:text-white cursor-pointer"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+    </div>
+    <div id="notification-list" class="space-y-2 text-xs"></div>
+  </div>
+
+  <!-- MOBILE FULLSCREEN MODAL MENU -->
+  <div id="mobile-nav-modal" class="fixed inset-0 z-[999] hidden flex-col justify-between gap-6 bg-slate-950/95 backdrop-blur-2xl p-6 overflow-y-auto transition-all duration-300">
+    <div class="flex flex-col gap-6 max-w-md w-full mx-auto">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-purple-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-purple-500/30">
+            <i data-lucide="layout-grid" class="w-4 h-4 text-white"></i>
+          </div>
+          <span class="font-extrabold text-slate-100 text-base">Apex Space Menu</span>
+        </div>
+        <button type="button" onclick="toggleMobileMenu()" class="w-10 h-10 rounded-xl bg-slate-800/80 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-lg active:scale-95 transition-all cursor-pointer">✕</button>
+      </div>
+
+      <!-- GAMIFIED PROGRESS & STREAK WIDGET -->
+      <div class="p-4 rounded-2xl bg-slate-900/80 border border-white/10 flex items-center justify-between gap-4 shadow-xl">
+        <div class="relative w-14 h-14 flex items-center justify-center shrink-0">
+          <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+            <path class="text-slate-800 stroke-current" stroke-width="3.5" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+            <path id="progress-ring" class="text-purple-500 stroke-current transition-all duration-700 ease-out" stroke-dasharray="0, 100" stroke-width="3.5" stroke-linecap="round" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+          </svg>
+          <div class="absolute inset-0 flex items-center justify-center text-center">
+            <span id="score-num" class="text-[10px] font-extrabold text-slate-100 font-mono">0%</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5 flex-1">
+          <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Productivity Score</span>
+          <div class="bg-slate-950/80 border border-white/10 rounded-xl px-2.5 py-1 flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs shrink-0 animate-bounce">🔥</span>
+              <span class="text-[11px] font-bold text-amber-400 whitespace-nowrap">Streak</span>
+            </div>
+            <span id="streak-count" class="text-[11px] font-mono font-extrabold text-slate-100 whitespace-nowrap">1 Day</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CORE NAVIGATION BUTTONS -->
+      <div class="flex flex-col gap-2.5">
+        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-1">Navigation</span>
+
+        <button type="button" onclick="openCgpaModal(); toggleMobileMenu();" class="p-3.5 rounded-2xl bg-slate-900/80 hover:bg-slate-800 border border-white/10 text-slate-200 flex items-center gap-3.5 font-medium text-sm transition-all cursor-pointer w-full">
+          <i data-lucide="graduation-cap" class="w-5 h-5 text-amber-400"></i>
+          <span>CGPA Calculator</span>
+        </button>
+
+        <button type="button" onclick="openThemeModal(); toggleMobileMenu();" class="p-3.5 rounded-2xl bg-slate-900/80 hover:bg-slate-800 border border-white/10 text-slate-200 flex items-center gap-3.5 font-medium text-sm transition-all cursor-pointer w-full">
+          <i data-lucide="palette" class="w-5 h-5 text-purple-400"></i>
+          <span>Themes</span>
+        </button>
+
+        <button type="button" onclick="openSettingsModal()" class="p-3.5 rounded-2xl bg-slate-900/80 border border-white/10 hover:bg-slate-800 text-slate-200 flex items-center gap-3.5 font-semibold text-sm active:scale-[0.98] transition-all cursor-pointer w-full">
+          <i data-lucide="settings" class="w-5 h-5 text-indigo-400"></i>
+          <span>Settings &amp; Backup</span>
+        </button>
+
+        <div id="download-app-card" class="hidden p-3.5 rounded-2xl bg-gradient-to-r from-purple-900/40 to-cyan-900/40 border border-purple-500/30 items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-semibold text-white">Install Apex Space</p>
+            <p class="text-[10px] text-slate-300">Add to desktop or home screen</p>
+          </div>
+          <button id="download-app-btn" type="button" class="px-3 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-semibold cursor-pointer">Install</button>
+        </div>
+      </div>
+
+      <!-- Modal Footer (Sign Out) -->
+      <div class="pt-4 border-t border-white/10">
+        <button id="logout-btn" type="button" class="w-full p-3.5 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20 flex items-center justify-center gap-2 font-bold text-sm active:scale-95 transition-all cursor-pointer">
+          <i data-lucide="log-out" class="w-5 h-5"></i>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL BACKDROP -->
+  <div id="settings-dropdown" class="hidden fixed inset-0 z-[9999] bg-black/60 backdrop-blur-md items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-slate-900/95 border border-white/10 rounded-2xl p-5 shadow-2xl flex flex-col gap-4 relative">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <div>
+          <h3 class="text-base font-bold text-slate-100 flex items-center gap-2">
+            <i data-lucide="sliders" class="w-4 h-4 text-purple-400"></i> Settings
+          </h3>
+          <p class="text-xs text-slate-400 mt-0.5">Manage workspace backups &amp; security</p>
+        </div>
+        <button type="button" onclick="closeSettingsModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-all text-sm cursor-pointer">✕</button>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Backup &amp; Restore</span>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="exportDashboardData()" class="p-2.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-xs font-medium transition-all flex items-center justify-center gap-2 cursor-pointer">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Export JSON
+          </button>
+          <label class="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-slate-200 text-xs font-medium transition-all flex items-center justify-center gap-2 cursor-pointer">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Import JSON
+            <input type="file" accept=".json,application/json" class="hidden" onchange="importDashboardData(event)">
+          </label>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Storage &amp; Data</span>
+        <button type="button" onclick="handleResetDashboard()" class="w-full text-left p-3 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-300 text-xs font-medium transition-all flex items-center gap-3 cursor-pointer">
+          <i data-lucide="rotate-ccw" class="w-4 h-4 text-red-400 shrink-0"></i>
+          <div>
+            <div class="font-semibold">Reset Dashboard</div>
+            <div class="text-[10px] text-red-300/70">Wipe saved data and restore defaults</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Account Security</span>
+        <button type="button" onclick="handleResetPassword()" class="w-full text-left p-3 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-slate-200 text-xs font-medium transition-all flex items-center gap-3 cursor-pointer">
+          <i data-lucide="key-round" class="w-4 h-4 text-amber-400 shrink-0"></i>
+          <div>
+            <div class="font-semibold">Reset Password</div>
+            <div class="text-[10px] text-slate-400">Update your local SHA-256 credentials</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CGPA CALCULATOR MODAL -->
+  <div id="cgpa-modal" class="hidden fixed inset-0 z-[9999] bg-black/60 backdrop-blur-md items-center justify-center p-4">
+    <div class="w-full max-w-md bg-slate-900/95 border border-white/10 rounded-2xl p-5 shadow-2xl flex flex-col gap-4 relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <div>
+          <h3 class="text-base font-bold text-slate-100 flex items-center gap-2">
+            <i data-lucide="graduation-cap" class="w-4 h-4 text-amber-400"></i> CGPA Calculator
+          </h3>
+          <p class="text-xs text-slate-400 mt-0.5">Calculate 5.0 scale cumulative score &amp; honours class</p>
+        </div>
+        <button type="button" onclick="closeCgpaModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-all text-sm cursor-pointer">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 bg-slate-950/60 p-3.5 rounded-xl border border-white/5">
+        <div class="flex flex-col">
+          <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Cumulative CGPA</span>
+          <span id="calc-cgpa-score" class="text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400 font-mono mt-0.5">0.00</span>
+          <span id="calc-cgpa-class" class="text-[10px] text-emerald-300 font-medium mt-0.5">—</span>
+        </div>
+        <div class="flex flex-col text-right">
+          <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Total Units</span>
+          <span id="calc-total-units" class="text-xl font-extrabold text-slate-200 font-mono mt-0.5">0</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-semibold text-slate-300">Semesters</span>
+          <button type="button" onclick="addSimpleSemester()" class="text-[11px] text-purple-400 hover:text-purple-300 font-medium flex items-center gap-1 cursor-pointer">+ Add Semester</button>
+        </div>
+        <div id="simple-semesters-list" class="flex flex-col gap-3 max-h-[40vh] overflow-y-auto pr-1"></div>
+      </div>
+
+      <div class="flex items-center gap-2 pt-2 border-t border-white/10">
+        <button type="button" onclick="calculateSimpleCgpa()" class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-all shadow-lg shadow-purple-600/30 cursor-pointer">Calculate Results</button>
+        <button type="button" onclick="resetSimpleCgpa()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-all cursor-pointer" title="Reset">Reset</button>
+      </div>
+    </div>
+  </div>
+
   <!-- JS SCRIPTS -->
   <script type="module" src="js/auth.js"></script>
-  
   <script src="js/tasks.js"></script>
   <script src="js/habits.js"></script>
   <script src="js/streak.js"></script>
@@ -1041,14 +852,12 @@
   <script src="js/motivation.js"></script>
   <script src="js/settings.js"></script>
   <script src="js/weather.js"></script>
-  <script src="js/notes.js"></script>
   <script src="js/app.js"></script>
-  <script src="js/calender.js"></script>
+  <script src="js/calendar.js"></script>
   <script src="js/cgpa.js"></script>
   <script src="js/quicknotes.js"></script>
   <script src="js/schedule.js"></script>
   <script src="js/health.js"></script>
   <script src="js/clock.js"></script>
-  
 </body>
 </html>

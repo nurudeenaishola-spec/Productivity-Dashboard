@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="apexGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9333ea" />
+      <stop offset="100%" stop-color="#22d3ee" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#050714" />
+  <rect x="16" y="16" width="96" height="96" rx="22" fill="url(#apexGrad)" />
+  <rect x="34" y="34" width="24" height="24" rx="5" fill="#ffffff" />
+  <rect x="70" y="34" width="24" height="24" rx="5" fill="#ffffff" fill-opacity="0.85" />
+  <rect x="34" y="70" width="24" height="24" rx="5" fill="#ffffff" fill-opacity="0.85" />
+  <rect x="70" y="70" width="24" height="24" rx="5" fill="#ffffff" />
+</svg>

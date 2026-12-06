@@ -1,26 +1,39 @@
 # 🚀 Apex Space — Productivity Dashboard
 
 [![Live Demo](https://img.shields.io/badge/Live_App-Netlify-00C7B7?logo=netlify&logoColor=white)](https://my-productivity-hub-2026.netlify.app/)
+[![PWA Ready](https://img.shields.io/badge/PWA-Offline_Ready-purple)](manifest.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-A sleek, gamified web dashboard and productivity suite built to help you plan, focus, and execute your goals with ease. Designed with a mobile-first layout featuring a fullscreen navigation modal and responsive widgets.
+A sleek, gamified student & developer web dashboard built to help you plan, focus, and execute your goals with ease. Designed with a glassmorphic dark UI, responsive grid layout, offline PWA support, and persistent `localStorage` state.
+
+<p align="center">
+  <img src="assets/preview.png" alt="Apex Space Productivity Dashboard Preview" width="100%">
+</p>
 
 ---
 
 ## ✨ Features
 
-- **Gamified Tracking:** Monitor your productivity score with dynamic SVG progress rings and track daily streaks.
-- **Responsive Mobile Menu:** Clean right-aligned hamburger menu (`☰`) triggering a fullscreen navigation modal.
-- **Core Utilities:** Task management, daily schedule tracking, and custom themes.
-- **PWA / APK Ready:** Optimized for web deployment and cross-platform installation.
+- **1-Click Guest / Demo Access:** Launch directly into the workspace via **Continue as Guest / Demo** or `?demo=1`, plus local email sign-in/sign-up using Web Crypto **SHA-256** credential hashing.
+- **Gamified Productivity Score & Streak:** Dynamic SVG completion ring synced across tasks and weekly habits, plus daily streak tracking and XP panel.
+- **Core Productivity Suite:**
+  - Interactive Monthly Calendar & Today's Schedule manager
+  - Persistent Task Manager with priority levels (`High`, `Medium`, `Low`)
+  - Weekly Habit Tracker with 7-day completion toggles
+  - Focus Timer & Web Audio Alarm with desktop notifications
+  - Quick Notes & Daily Motivation quote rotator
+  - Health & Wellness tracker (Hydration, Steps, 20-20-20 Vision break timer, Mood check-in)
+  - Live Weather widget (Open-Meteo API with Ile-Ife fallback & offline resilience)
+  - Built-in **5.0 Scale CGPA Calculator** modal
+- **Themes, Backup & PWA:** 4 switchable ambience themes, **JSON Export/Import** data backup, `manifest.json`, and offline service worker (`sw.js`).
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Frontend:** Tailwind CSS, Vanilla JavaScript, Lucide Icons
+- **Frontend:** HTML5, Tailwind CSS, Custom Glassmorphism CSS, Vanilla JavaScript (ES6+), Lucide Icons
+- **APIs & Web Platform:** Open-Meteo Weather API, Web Crypto API (SHA-256), Web Audio API, Service Workers & Web App Manifest
 - **Deployment:** Netlify
-- **Bundling:** PWABuilder / WebIntoApp
 
 ---
 
@@ -39,4 +52,11 @@ A sleek, gamified web dashboard and productivity suite built to help you plan, f
    cd Productivity-Dashboard
    ```
 
-2. Open `index.html` directly in any modern browser (or serve locally with `npx serve .`).
+2. Start a static server (needed for ES modules & PWA service worker):
+   ```bash
+   python3 -m http.server 8080
+   ```
+
+3. Open `http://localhost:8080/?demo=1` in your browser (or click **Continue as Guest / Demo** on the sign-in card).
+
+> **Optional Firebase Auth:** Copy `js/firebase-config.example.js` to `js/firebase-config.js` and add your Firebase credentials if deploying cloud OAuth.
